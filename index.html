@@ -210,10 +210,10 @@
       margin-top: 2px;
     }
 
-    .demo-badge {
-      background: rgba(255, 171, 0, 0.12);
-      color: var(--accent-amber);
-      border: 1px solid rgba(255, 171, 0, 0.35);
+    .official-badge {
+      background: rgba(0, 229, 255, 0.12);
+      color: var(--accent-cyan);
+      border: 1px solid rgba(0, 229, 255, 0.35);
       font-family: var(--font-body);
       font-size: 0.7rem;
       font-weight: 700;
@@ -313,11 +313,11 @@
       to { opacity: 1; transform: translateY(0); }
     }
 
-    /* Demo Notice Banner */
-    .demo-banner {
-      background: linear-gradient(90deg, rgba(255, 171, 0, 0.08), rgba(18, 26, 42, 0.9));
-      border: 1px solid rgba(255, 171, 0, 0.25);
-      border-left: 4px solid var(--accent-amber);
+    /* Club Info Banner */
+    .club-banner {
+      background: linear-gradient(90deg, rgba(0, 229, 255, 0.08), rgba(18, 26, 42, 0.9));
+      border: 1px solid rgba(0, 229, 255, 0.25);
+      border-left: 4px solid var(--accent-cyan);
       padding: 12px 18px;
       border-radius: 8px;
       margin-bottom: 24px;
@@ -330,8 +330,8 @@
       color: var(--text-secondary);
     }
 
-    .demo-banner strong {
-      color: var(--accent-amber);
+    .club-banner strong {
+      color: var(--accent-cyan);
     }
 
     /* KPI Grid */
@@ -520,7 +520,7 @@
       width: 100%;
       border-collapse: collapse;
       background-color: var(--bg-card);
-      font-size: 0.86rem;
+      font-size: 0.85rem;
     }
 
     th {
@@ -528,18 +528,19 @@
       color: var(--text-secondary);
       font-weight: 600;
       text-transform: uppercase;
-      font-size: 0.74rem;
+      font-size: 0.72rem;
       letter-spacing: 0.6px;
-      padding: 14px 16px;
+      padding: 13px 12px;
       text-align: left;
       border-bottom: 1px solid var(--border-color);
       white-space: nowrap;
     }
 
     td {
-      padding: 13px 16px;
+      padding: 12px 12px;
       border-bottom: 1px solid rgba(31, 45, 71, 0.6);
       vertical-align: middle;
+      white-space: nowrap;
     }
 
     tr:hover td {
@@ -549,13 +550,13 @@
     .player-cell {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
       cursor: pointer;
     }
 
     .player-avatar {
-      width: 40px;
-      height: 40px;
+      width: 38px;
+      height: 38px;
       border-radius: 8px;
       object-fit: cover;
       border: 1px solid var(--border-color);
@@ -573,28 +574,28 @@
     }
 
     .roblox-handle {
-      font-size: 0.76rem;
+      font-size: 0.74rem;
       color: var(--text-muted);
     }
 
     .pos-tag {
       display: inline-block;
-      padding: 2px 7px;
+      padding: 2px 6px;
       border-radius: 4px;
       font-family: var(--font-display);
       font-weight: 700;
-      font-size: 0.78rem;
+      font-size: 0.75rem;
       background: rgba(41, 121, 255, 0.15);
       color: #6ea8fe;
       border: 1px solid rgba(41, 121, 255, 0.35);
-      margin-right: 4px;
+      margin-right: 3px;
     }
 
     .style-tag {
       display: inline-block;
-      padding: 3px 8px;
+      padding: 2px 7px;
       border-radius: 4px;
-      font-size: 0.76rem;
+      font-size: 0.74rem;
       background: rgba(0, 229, 255, 0.1);
       color: var(--accent-cyan);
       border: 1px solid rgba(0, 229, 255, 0.25);
@@ -603,7 +604,7 @@
     .status-badge {
       padding: 3px 8px;
       border-radius: 12px;
-      font-size: 0.74rem;
+      font-size: 0.72rem;
       font-weight: 600;
       cursor: pointer;
     }
@@ -623,7 +624,7 @@
     .rating-pill {
       font-family: var(--font-display);
       font-weight: 800;
-      font-size: 1rem;
+      font-size: 0.98rem;
       color: var(--accent-amber);
     }
 
@@ -805,7 +806,7 @@
       border: 1px solid var(--border-color);
       border-radius: 14px;
       width: 100%;
-      max-width: 680px;
+      max-width: 720px;
       max-height: 90vh;
       overflow-y: auto;
       padding: 26px;
@@ -994,26 +995,26 @@
       <div class="header-left">
         <h1>
           RICOCHETFC
-          <span class="demo-badge">Fictional Demo Data</span>
+          <span class="official-badge">Scrim & Interscrim Stats</span>
         </h1>
         <p>Built on teamwork. Defined by performance.</p>
       </div>
       <div class="header-actions">
         <button class="btn btn-cyan" onclick="openMatchModal()">+ Log Match</button>
         <button class="btn btn-primary" onclick="openPlayerFormModal()">+ Add Player</button>
-        <button class="btn btn-outline btn-sm" onclick="resetDemoData()" title="Restore default demo roster">Reset Demo</button>
+        <button class="btn btn-outline btn-sm" onclick="resetClubData()" title="Restore RicochetFC scrim roster">Reset Roster</button>
       </div>
     </header>
 
     <!-- CONTENT AREA -->
     <main class="content-area">
 
-      <!-- DEMO NOTICE -->
-      <div class="demo-banner">
+      <!-- CLUB BANNER -->
+      <div class="club-banner">
         <div>
-          <strong>DEMO ENVIRONMENT NOTICE:</strong> All initial players, Roblox handles, match logs, and statistics shown below are fictional placeholder data for demonstration purposes. Any edits you make are saved automatically in your browser's LocalStorage.
+          <strong>RICOCHETFC SCRIM TRACKER:</strong> Populated with your 15 club players and recorded scrim / interscrim totals (Goals, Assists, Defense, Playmaking, and Saves). All edits persist in your browser's LocalStorage.
         </div>
-        <span id="headerPlayerCount" style="color: var(--accent-cyan); font-weight: 600;">12 Registered Players</span>
+        <span id="headerPlayerCount" style="color: var(--accent-cyan); font-weight: 600;">15 Registered Players</span>
       </div>
 
       <!-- ========================================== -->
@@ -1029,7 +1030,7 @@
             <div class="card-header">
               <div>
                 <div class="card-title">Club Win / Loss Record</div>
-                <div class="card-subtitle">Competitive match outcome ratio</div>
+                <div class="card-subtitle">Logged match outcome ratio</div>
               </div>
             </div>
             <div class="chart-container">
@@ -1041,7 +1042,7 @@
             <div class="card-header">
               <div>
                 <div class="card-title">Goals Scored Over Time</div>
-                <div class="card-subtitle">Club goals vs. conceded across recent matches</div>
+                <div class="card-subtitle">Club goals vs. conceded across logged matches</div>
               </div>
             </div>
             <div class="chart-container">
@@ -1066,7 +1067,7 @@
             <div class="card-header">
               <div>
                 <div class="card-title">Individual Player Contributions</div>
-                <div class="card-subtitle">Goals & Assists breakdown (Top contributors)</div>
+                <div class="card-subtitle">Goals & Assists breakdown (Top 15 contributors)</div>
               </div>
             </div>
             <div class="chart-container">
@@ -1106,7 +1107,7 @@
       <section id="view-roster" class="view-section">
         <div class="toolbar">
           <div class="filter-group">
-            <input type="text" id="rosterSearch" class="input-control" placeholder="Search player, Roblox handle, playstyle..." oninput="renderRosterTable()" />
+            <input type="text" id="rosterSearch" class="input-control" placeholder="Search player, playstyle, role..." oninput="renderRosterTable()" />
             <select id="rosterPosFilter" class="select-control" onchange="renderRosterTable()">
               <option value="ALL">All Positions</option>
               <option value="ST">Striker (ST)</option>
@@ -1133,14 +1134,14 @@
           <table>
             <thead>
               <tr>
-                <th>Player / Roblox ID</th>
+                <th>Player</th>
                 <th>Positions</th>
                 <th>Role & Playstyle</th>
-                <th>Nat</th>
-                <th>MP</th>
                 <th>G</th>
                 <th>A</th>
-                <th>W-L</th>
+                <th>DEF</th>
+                <th>PLY</th>
+                <th>SV</th>
                 <th>MVPs</th>
                 <th>Rating</th>
                 <th>Status</th>
@@ -1159,7 +1160,7 @@
         <div class="toolbar">
           <div>
             <h2 class="card-title" style="font-size: 1.5rem;">Starting Lineup & Position Depth</h2>
-            <p class="card-subtitle">Click any pitch slot below to assign or swap an active RicochetFC player.</p>
+            <p class="card-subtitle">Click any pitch slot below to assign or swap a RicochetFC player.</p>
           </div>
           <div class="filter-group" id="slotAssignBar" style="display:none; align-items:center; background: var(--bg-card); padding: 8px 14px; border-radius: 8px; border: 1px solid var(--accent-cyan);">
             <span id="selectedSlotLabel" style="font-size:0.85rem; font-weight:600; color:var(--accent-cyan);">Assigning Slot:</span>
@@ -1206,7 +1207,7 @@
         <div class="toolbar">
           <div>
             <h2 class="card-title" style="font-size: 1.5rem;">Club Match History</h2>
-            <p class="card-subtitle">Track competitive fixtures, scorelines, and club progression.</p>
+            <p class="card-subtitle">Log competitive fixtures, scorelines, and club progression.</p>
           </div>
           <button class="btn btn-cyan" onclick="openMatchModal()">+ Log New Match</button>
         </div>
@@ -1230,26 +1231,23 @@
     <div class="modal-box">
       <button class="modal-close" onclick="closeModal('playerFormModal')">&times;</button>
       <h2 class="card-title" id="playerFormTitle" style="font-size: 1.5rem;">Register Player</h2>
-      <p class="card-subtitle">Update player metadata, Azure Latch playstyle, and competitive metrics.</p>
+      <p class="card-subtitle">Update player metadata, Azure Latch playstyle, and scrim metrics.</p>
 
       <form id="playerForm" onsubmit="savePlayerForm(event)">
         <input type="hidden" id="editPlayerId" />
         <div class="form-grid">
           <div class="form-group">
             <label>Player Display Name *</label>
-            <input type="text" id="pName" class="input-control" required placeholder="e.g., Kaelen Vance" />
+            <input type="text" id="pName" class="input-control" required placeholder="e.g., Sanchez" />
           </div>
           <div class="form-group">
-            <label>Roblox Username *</label>
-            <input type="text" id="pRoblox" class="input-control" required placeholder="e.g., @KaelenStriker_RBX" />
-          </div>
-          <div class="form-group">
-            <label>Nationality (Code / Country)</label>
-            <input type="text" id="pNat" class="input-control" value="USA" placeholder="e.g., USA, JPN, UK, BRA" />
+            <label>Roblox Username</label>
+            <input type="text" id="pRoblox" class="input-control" placeholder="e.g., @Sanchez_RBX" />
           </div>
           <div class="form-group">
             <label>Club Role</label>
             <select id="pRole" class="select-control">
+              <option value="Captain (Owner)">Captain (Owner)</option>
               <option value="Captain">Captain</option>
               <option value="Vice-Captain">Vice-Captain</option>
               <option value="Starter" selected>Starter</option>
@@ -1259,7 +1257,7 @@
           </div>
           <div class="form-group">
             <label>Azure Latch Playstyle / Character *</label>
-            <input type="text" id="pStyle" class="input-control" required placeholder="e.g., Isagi / Direct Shot" />
+            <input type="text" id="pStyle" class="input-control" required placeholder="e.g., Nel Isagi" />
           </div>
           <div class="form-group">
             <label>Status</label>
@@ -1267,6 +1265,10 @@
               <option value="Active">Active</option>
               <option value="Inactive">Inactive</option>
             </select>
+          </div>
+          <div class="form-group">
+            <label>Performance Rating (1.0 - 10.0)</label>
+            <input type="number" id="pRating" class="input-control" step="0.1" min="1" max="10" value="8.5" />
           </div>
 
           <div class="form-group full">
@@ -1291,10 +1293,6 @@
           </div>
 
           <div class="form-group">
-            <label>Matches Played</label>
-            <input type="number" id="pMatches" class="input-control" min="0" value="0" />
-          </div>
-          <div class="form-group">
             <label>Goals</label>
             <input type="number" id="pGoals" class="input-control" min="0" value="0" />
           </div>
@@ -1303,20 +1301,31 @@
             <input type="number" id="pAssists" class="input-control" min="0" value="0" />
           </div>
           <div class="form-group">
-            <label>Wins</label>
-            <input type="number" id="pWins" class="input-control" min="0" value="0" />
+            <label>Defense (DEF)</label>
+            <input type="number" id="pDefense" class="input-control" min="0" value="0" />
           </div>
           <div class="form-group">
-            <label>Losses</label>
-            <input type="number" id="pLosses" class="input-control" min="0" value="0" />
+            <label>Playmaking (PLY)</label>
+            <input type="number" id="pPlaymaking" class="input-control" min="0" value="0" />
+          </div>
+          <div class="form-group">
+            <label>Saves (SV)</label>
+            <input type="number" id="pSaves" class="input-control" min="0" value="0" />
           </div>
           <div class="form-group">
             <label>MVP Awards</label>
             <input type="number" id="pMvps" class="input-control" min="0" value="0" />
           </div>
-          <div class="form-group full">
-            <label>Performance Rating (1.0 - 10.0)</label>
-            <input type="number" id="pRating" class="input-control" step="0.1" min="1" max="10" value="7.5" />
+          <div class="form-group">
+            <label>Matches Played</label>
+            <input type="number" id="pMatches" class="input-control" min="0" value="0" />
+          </div>
+          <div class="form-group">
+            <label>Wins / Losses</label>
+            <div style="display:flex; gap:8px;">
+              <input type="number" id="pWins" class="input-control" min="0" value="0" placeholder="Wins" style="width:50%;" />
+              <input type="number" id="pLosses" class="input-control" min="0" value="0" placeholder="Losses" style="width:50%;" />
+            </div>
           </div>
         </div>
 
@@ -1341,7 +1350,7 @@
         <div class="form-grid">
           <div class="form-group full">
             <label>Opponent Club Name *</label>
-            <input type="text" id="mOpponent" class="input-control" required placeholder="e.g., BlueLock Vanguard" />
+            <input type="text" id="mOpponent" class="input-control" required placeholder="e.g., Rival Club" />
           </div>
           <div class="form-group">
             <label>RicochetFC Goals *</label>
@@ -1370,47 +1379,49 @@
 
   <script>
     // =========================================================
-    // 1. INITIAL FICTIONAL DEMO DATA (12 PLAYERS + MATCH LOGS)
+    // 1. RICOCHETFC 15-PLAYER ROSTER & SCRIM / INTERSCRIM STATS
     // =========================================================
     const STORAGE_KEYS = {
-      PLAYERS: 'ricochetfc_players_v1',
-      MATCHES: 'ricochetfc_matches_v1',
-      LINEUP: 'ricochetfc_lineup_v1'
+      PLAYERS: 'ricochetfc_players_v3',
+      MATCHES: 'ricochetfc_matches_v3',
+      LINEUP: 'ricochetfc_lineup_v3'
     };
 
     function getAvatarUrl(seed) {
       return `https://api.dicebear.com/7.x/bottts-neutral/svg?seed=${encodeURIComponent(seed)}&backgroundColor=0d131f`;
     }
 
+    // Stats mapped strictly to the 15 players provided (ignoring non-roster names):
+    // Goals: Sanchez 23, Immortal 20, Ryan 16, Premium 13, Ace 11, Chirag 9, Zizou 4, Curry 3, GojoUnsealed 3, Jack 1, Monster 1
+    // Assists: Ace 9, Sanchez 7, Ryan 7, Premium 6, Jack 5, Immortal 4, Curry 3, Monster 4, Rushil 3, Dinobruv 4, GojoUnsealed 1, 𝕽ō𝖓ī𝖓 1, Zane 1
+    // Defense: Dinobruv 69, Jack 54, Monster 49, 𝕽ō𝖓ī𝖓 40, Sanchez 33, Ryan 25, Immortal 18, Ace 12, Premium 9, Zizou 4, Curry 2, GojoUnsealed 2
+    // Playmaking: Jack 28, Ace 27, Dinobruv 23, 𝕽ō𝖓ī𝖓 20, Sanchez 19, Monster 17, Ryan 9, Premium 5, GojoUnsealed 5, Curry 2, Zizou 1
+    // Saves: Rushil 55, Zane 37, Jack 7, Premium 2
     const DEFAULT_PLAYERS = [
-      { id: 'p1', name: 'Kaelen Vance', roblox: '@VanceStriker', avatar: getAvatarUrl('Kaelen'), positions: ['ST', 'CF'], nationality: 'USA', role: 'Captain', playstyle: 'Isagi / Spatial Direct', matches: 34, goals: 29, assists: 14, wins: 25, losses: 9, mvps: 9, rating: 9.4, status: 'Active' },
-      { id: 'p2', name: 'Ren Takahashi', roblox: '@RenDribbleRBX', avatar: getAvatarUrl('Ren'), positions: ['LW', 'CAM'], nationality: 'JPN', role: 'Vice-Captain', playstyle: 'Bachira / Elastico Flow', matches: 32, goals: 18, assists: 22, wins: 24, losses: 8, mvps: 7, rating: 9.1, status: 'Active' },
-      { id: 'p3', name: 'Dante Sterling', roblox: '@DanteKing09', avatar: getAvatarUrl('Dante'), positions: ['RW', 'ST'], nationality: 'UK', role: 'Starter', playstyle: 'Barou / Predator Shot', matches: 30, goals: 24, assists: 8, wins: 22, losses: 8, mvps: 6, rating: 8.9, status: 'Active' },
-      { id: 'p4', name: 'Soren Lindqvist', roblox: '@SorenVision', avatar: getAvatarUrl('Soren'), positions: ['CAM', 'CM'], nationality: 'SWE', role: 'Starter', playstyle: 'Sae / Metavision Pass', matches: 34, goals: 11, assists: 27, wins: 25, losses: 9, mvps: 5, rating: 9.0, status: 'Active' },
-      { id: 'p5', name: 'Mateo Silva', roblox: '@MateoTempo', avatar: getAvatarUrl('Mateo'), positions: ['CM', 'CDM'], nationality: 'BRA', role: 'Starter', playstyle: 'Reo / Chameleon Copy', matches: 29, goals: 7, assists: 15, wins: 21, losses: 8, mvps: 3, rating: 8.5, status: 'Active' },
-      { id: 'p6', name: 'Viktor Krumov', roblox: '@ViktorWall', avatar: getAvatarUrl('Viktor'), positions: ['CDM', 'CB'], nationality: 'GER', role: 'Starter', playstyle: 'Kunigami / Power Press', matches: 31, goals: 5, assists: 9, wins: 23, losses: 8, mvps: 2, rating: 8.6, status: 'Active' },
-      { id: 'p7', name: 'Liam O’Connor', roblox: '@LiamSpeedster', avatar: getAvatarUrl('Liam'), positions: ['LB', 'LW'], nationality: 'IRL', role: 'Starter', playstyle: 'Chigiri / Red Panther', matches: 28, goals: 4, assists: 12, wins: 20, losses: 8, mvps: 2, rating: 8.3, status: 'Active' },
-      { id: 'p8', name: 'Tariq Al-Mansoor', roblox: '@TariqLockdown', avatar: getAvatarUrl('Tariq'), positions: ['CB', 'CDM'], nationality: 'UAE', role: 'Starter', playstyle: 'Aiku / Snake Intercept', matches: 33, goals: 3, assists: 4, wins: 24, losses: 9, mvps: 4, rating: 8.8, status: 'Active' },
-      { id: 'p9', name: 'Lucas Moreau', roblox: '@MoreauShield', avatar: getAvatarUrl('Lucas'), positions: ['CB'], nationality: 'FRA', role: 'Starter', playstyle: 'Niko / Watchtower', matches: 27, goals: 2, assists: 5, wins: 19, losses: 8, mvps: 1, rating: 8.2, status: 'Active' },
-      { id: 'p10', name: 'Devon Brooks', roblox: '@DevonOverlap', avatar: getAvatarUrl('Devon'), positions: ['RB', 'RW'], nationality: 'CAN', role: 'Starter', playstyle: 'Kurona / Planet Hotline', matches: 26, goals: 3, assists: 11, wins: 19, losses: 7, mvps: 1, rating: 8.1, status: 'Active' },
-      { id: 'p11', name: 'Haruto Sato', roblox: '@HarutoReflex', avatar: getAvatarUrl('Haruto'), positions: ['GK'], nationality: 'JPN', role: 'Starter', playstyle: 'Gagamaru / Beast Reflex', matches: 34, goals: 0, assists: 2, wins: 25, losses: 9, mvps: 5, rating: 9.2, status: 'Active' },
-      { id: 'p12', name: 'Zane Mercer', roblox: '@ZaneTrapRBX', avatar: getAvatarUrl('Zane'), positions: ['ST', 'CAM'], nationality: 'AUS', role: 'Rotation', playstyle: 'Nagi / Zero Reset Trap', matches: 16, goals: 10, assists: 6, wins: 11, losses: 5, mvps: 2, rating: 8.4, status: 'Inactive' }
+      { id: 'p1', name: 'Sanchez', roblox: '@Sanchez', avatar: getAvatarUrl('Sanchez'), positions: ['ST', 'LW', 'RW'], role: 'Captain (Owner)', playstyle: 'Nel Isagi', matches: 0, goals: 23, assists: 7, defense: 33, playmaking: 19, saves: 0, wins: 0, losses: 0, mvps: 0, rating: 9.5, status: 'Active' },
+      { id: 'p2', name: 'Immortal', roblox: '@Immortal', avatar: getAvatarUrl('Immortal'), positions: ['ST', 'RW', 'LW'], role: 'Starter', playstyle: 'Bachira', matches: 0, goals: 20, assists: 4, defense: 18, playmaking: 0, saves: 0, wins: 0, losses: 0, mvps: 0, rating: 9.2, status: 'Active' },
+      { id: 'p3', name: 'Ace', roblox: '@Ace', avatar: getAvatarUrl('Ace'), positions: ['RW', 'LW'], role: 'Starter', playstyle: 'Rin / Kaiser', matches: 0, goals: 11, assists: 9, defense: 12, playmaking: 27, saves: 0, wins: 0, losses: 0, mvps: 0, rating: 9.3, status: 'Active' },
+      { id: 'p4', name: 'Ryan', roblox: '@Ryan', avatar: getAvatarUrl('Ryan'), positions: ['ST', 'LW', 'RW'], role: 'Starter', playstyle: 'Kaiser', matches: 0, goals: 16, assists: 7, defense: 25, playmaking: 9, saves: 0, wins: 0, losses: 0, mvps: 0, rating: 9.0, status: 'Active' },
+      { id: 'p5', name: 'Jack', roblox: '@Jack', avatar: getAvatarUrl('Jack'), positions: ['CM'], role: 'Starter', playstyle: 'Mdon / Hiori', matches: 0, goals: 1, assists: 5, defense: 54, playmaking: 28, saves: 7, wins: 0, losses: 0, mvps: 0, rating: 9.1, status: 'Active' },
+      { id: 'p6', name: 'Dinobruv', roblox: '@Dinobruv', avatar: getAvatarUrl('Dinobruv'), positions: ['CM'], role: 'Starter', playstyle: 'Mdon', matches: 0, goals: 1, assists: 4, defense: 69, playmaking: 23, saves: 0, wins: 0, losses: 0, mvps: 0, rating: 9.4, status: 'Active' },
+      { id: 'p7', name: 'Monster', roblox: '@Monster', avatar: getAvatarUrl('Monster'), positions: ['CM'], role: 'Starter', playstyle: 'Mdon', matches: 0, goals: 1, assists: 4, defense: 49, playmaking: 17, saves: 0, wins: 0, losses: 0, mvps: 0, rating: 8.9, status: 'Active' },
+      { id: 'p8', name: '𝕽ō𝖓ī𝖓', roblox: '@Ronin', avatar: getAvatarUrl('Ronin'), positions: ['CM'], role: 'Starter', playstyle: 'Maiku / Mdon', matches: 0, goals: 0, assists: 1, defense: 40, playmaking: 20, saves: 0, wins: 0, losses: 0, mvps: 0, rating: 8.8, status: 'Active' },
+      { id: 'p9', name: 'Premium', roblox: '@Premium', avatar: getAvatarUrl('Premium'), positions: ['ST', 'LW', 'RW'], role: 'Starter', playstyle: 'Sae', matches: 0, goals: 13, assists: 6, defense: 9, playmaking: 5, saves: 2, wins: 0, losses: 0, mvps: 0, rating: 8.9, status: 'Active' },
+      { id: 'p10', name: 'Rushil', roblox: '@Rushil', avatar: getAvatarUrl('Rushil'), positions: ['GK'], role: 'Starter', playstyle: 'Sae', matches: 0, goals: 0, assists: 3, defense: 0, playmaking: 0, saves: 55, wins: 0, losses: 0, mvps: 0, rating: 9.2, status: 'Active' },
+      { id: 'p11', name: 'Chirag', roblox: '@Chirag', avatar: getAvatarUrl('Chirag'), positions: ['ST', 'LW', 'RW'], role: 'Starter', playstyle: 'Rin', matches: 0, goals: 9, assists: 0, defense: 0, playmaking: 0, saves: 0, wins: 0, losses: 0, mvps: 0, rating: 8.6, status: 'Active' },
+      { id: 'p12', name: 'GojoUnsealed', roblox: '@GojoUnsealed', avatar: getAvatarUrl('GojoUnsealed'), positions: ['ST', 'LW', 'RW'], role: 'Starter', playstyle: 'Karasu', matches: 0, goals: 3, assists: 1, defense: 2, playmaking: 5, saves: 0, wins: 0, losses: 0, mvps: 0, rating: 8.4, status: 'Active' },
+      { id: 'p13', name: 'Curry', roblox: '@Curry', avatar: getAvatarUrl('Curry'), positions: ['ST', 'LW', 'RW'], role: 'Starter', playstyle: 'Barou', matches: 0, goals: 3, assists: 3, defense: 2, playmaking: 2, saves: 0, wins: 0, losses: 0, mvps: 0, rating: 8.4, status: 'Active' },
+      { id: 'p14', name: 'Zizou', roblox: '@Zizou', avatar: getAvatarUrl('Zizou'), positions: ['LW', 'RW'], role: 'Starter', playstyle: 'MKaiser', matches: 0, goals: 4, assists: 0, defense: 4, playmaking: 1, saves: 0, wins: 0, losses: 0, mvps: 0, rating: 8.3, status: 'Active' },
+      { id: 'p15', name: 'Zane', roblox: '@Zane', avatar: getAvatarUrl('Zane'), positions: ['GK'], role: 'Starter', playstyle: 'Hiori / Shidou', matches: 0, goals: 0, assists: 1, defense: 0, playmaking: 0, saves: 37, wins: 0, losses: 0, mvps: 0, rating: 8.8, status: 'Active' }
     ];
 
-    const DEFAULT_MATCHES = [
-      { id: 'm1', date: '2026-11-28', opponent: 'Apex Strikers FC', goalsFor: 4, goalsAgainst: 2, mvp: 'Kaelen Vance' },
-      { id: 'm2', date: '2026-12-01', opponent: 'Neo Egoist XI', goalsFor: 3, goalsAgainst: 1, mvp: 'Soren Lindqvist' },
-      { id: 'm3', date: '2026-12-03', opponent: 'Vortex Latch Club', goalsFor: 2, goalsAgainst: 3, mvp: 'Haruto Sato' },
-      { id: 'm4', date: '2026-12-05', opponent: 'BlueLock United', goalsFor: 5, goalsAgainst: 1, mvp: 'Dante Sterling' },
-      { id: 'm5', date: '2026-12-07', opponent: 'Phantom Pitch', goalsFor: 3, goalsAgainst: 0, mvp: 'Tariq Al-Mansoor' },
-      { id: 'm6', date: '2026-12-09', opponent: 'Crimson Zenith', goalsFor: 4, goalsAgainst: 2, mvp: 'Ren Takahashi' }
-    ];
+    const DEFAULT_MATCHES = [];
 
     const DEFAULT_LINEUP = {
       LW: 'p2', ST: 'p1', RW: 'p3',
-      CAM: 'p4', CM: 'p5', CDM: 'p6',
-      LB: 'p7', CB1: 'p8', CB2: 'p9', RB: 'p10',
-      GK: 'p11'
+      CAM: 'p9', CM: 'p5', CDM: 'p6',
+      LB: 'p14', CB1: 'p7', CB2: 'p8', RB: 'p4',
+      GK: 'p10'
     };
 
     // State
@@ -1439,8 +1450,8 @@
       localStorage.setItem(STORAGE_KEYS.LINEUP, JSON.stringify(lineup));
     }
 
-    function resetDemoData() {
-      if (!confirm('Reset all players, lineup, and match logs back to the original RicochetFC demo data?')) return;
+    function resetClubData() {
+      if (!confirm('Reset all players, lineup, and match logs back to the initial RicochetFC scrim roster?')) return;
       localStorage.removeItem(STORAGE_KEYS.PLAYERS);
       localStorage.removeItem(STORAGE_KEYS.MATCHES);
       localStorage.removeItem(STORAGE_KEYS.LINEUP);
@@ -1473,7 +1484,6 @@
       const totalLosses = matches.filter(m => m.goalsFor < m.goalsAgainst).length;
       const winPct = totalMatches > 0 ? ((totalWins / totalMatches) * 100).toFixed(1) : '0.0';
 
-      // Aggregate Goals & Assists from player database (plus match log fallback)
       const totalGoals = players.reduce((sum, p) => sum + (Number(p.goals) || 0), 0);
       const totalAssists = players.reduce((sum, p) => sum + (Number(p.assists) || 0), 0);
 
@@ -1491,8 +1501,8 @@
         { label: 'Total Wins', value: stats.totalWins, sub: 'Competitive victories' },
         { label: 'Total Losses', value: stats.totalLosses, sub: 'Matches lost' },
         { label: 'Win Percentage', value: `${stats.winPct}%`, sub: 'Overall club win rate' },
-        { label: 'Total Goals', value: stats.totalGoals, sub: 'Cumulative roster goals' },
-        { label: 'Total Assists', value: stats.totalAssists, sub: 'Cumulative roster assists' }
+        { label: 'Total Goals', value: stats.totalGoals, sub: 'Cumulative scrim goals' },
+        { label: 'Total Assists', value: stats.totalAssists, sub: 'Cumulative scrim assists' }
       ];
 
       document.getElementById('kpiGrid').innerHTML = kpis.map(k => `
@@ -1503,9 +1513,10 @@
         </div>
       `).join('');
 
-      // Recent Matches on Overview
       const recent = [...matches].reverse().slice(0, 4);
-      document.getElementById('overviewRecentMatches').innerHTML = recent.map(m => renderMatchRowHTML(m, false)).join('');
+      document.getElementById('overviewRecentMatches').innerHTML = recent.length > 0
+        ? recent.map(m => renderMatchRowHTML(m, false)).join('')
+        : `<div style="padding:20px; text-align:center; color:var(--text-muted); background:var(--bg-secondary); border-radius:8px; border:1px dashed var(--border-color);">No matches logged yet. Click <strong>+ Log Match</strong> to record your first scrim or fixture.</div>`;
 
       renderCharts();
     }
@@ -1514,7 +1525,6 @@
       const stats = calculateClubStats();
       const draws = matches.filter(m => m.goalsFor === m.goalsAgainst).length;
 
-      // Common Chart.js styling
       Chart.defaults.color = '#94a3b8';
       Chart.defaults.font.family = "'Inter', sans-serif";
 
@@ -1545,11 +1555,11 @@
       charts.goalsTimeChart = new Chart(document.getElementById('goalsTimeChart'), {
         type: 'line',
         data: {
-          labels: sortedMatches.map(m => `${m.date} (vs ${m.opponent})`),
+          labels: sortedMatches.length > 0 ? sortedMatches.map(m => `${m.date} (vs ${m.opponent})`) : ['No Matches Logged'],
           datasets: [
             {
               label: 'RicochetFC Goals',
-              data: sortedMatches.map(m => m.goalsFor),
+              data: sortedMatches.length > 0 ? sortedMatches.map(m => m.goalsFor) : [0],
               borderColor: '#00e5ff',
               backgroundColor: 'rgba(0, 229, 255, 0.15)',
               fill: true,
@@ -1558,7 +1568,7 @@
             },
             {
               label: 'Goals Conceded',
-              data: sortedMatches.map(m => m.goalsAgainst),
+              data: sortedMatches.length > 0 ? sortedMatches.map(m => m.goalsAgainst) : [0],
               borderColor: '#ff3d57',
               backgroundColor: 'transparent',
               borderDash: [5, 5],
@@ -1603,9 +1613,9 @@
         }
       });
 
-      // 4. Individual Player Contributions (Top 6 G+A)
+      // 4. Individual Player Contributions (Goals & Assists)
       destroyChart('contributionsChart');
-      const topContrib = [...players].sort((a, b) => (b.goals + b.assists) - (a.goals + a.assists)).slice(0, 6);
+      const topContrib = [...players].sort((a, b) => (b.goals + b.assists) - (a.goals + a.assists));
       charts.contributionsChart = new Chart(document.getElementById('contributionsChart'), {
         type: 'bar',
         data: {
@@ -1676,8 +1686,9 @@
 
       const filtered = players.filter(p => {
         const matchesSearch = p.name.toLowerCase().includes(search) ||
-                              p.roblox.toLowerCase().includes(search) ||
-                              p.playstyle.toLowerCase().includes(search);
+                              (p.roblox || '').toLowerCase().includes(search) ||
+                              p.playstyle.toLowerCase().includes(search) ||
+                              p.role.toLowerCase().includes(search);
         const matchesPos = posFilter === 'ALL' || p.positions.includes(posFilter);
         const matchesStatus = statusFilter === 'ALL' || p.status === statusFilter;
         return matchesSearch && matchesPos && matchesStatus;
@@ -1696,20 +1707,20 @@
               <img src="${p.avatar}" alt="${p.name}" class="player-avatar" />
               <div>
                 <div class="player-name">${p.name}</div>
-                <div class="roblox-handle">${p.roblox}</div>
+                <div class="roblox-handle">${p.roblox || ''}</div>
               </div>
             </div>
           </td>
           <td>${p.positions.map(pos => `<span class="pos-tag">${pos}</span>`).join('')}</td>
           <td>
-            <div style="font-weight:600; font-size:0.8rem;">${p.role}</div>
+            <div style="font-weight:600; font-size:0.78rem;">${p.role}</div>
             <span class="style-tag">${p.playstyle}</span>
           </td>
-          <td>${p.nationality}</td>
-          <td>${p.matches}</td>
           <td style="color:var(--accent-cyan); font-weight:700;">${p.goals}</td>
           <td style="color:var(--accent-green); font-weight:700;">${p.assists}</td>
-          <td>${p.wins}-${p.losses}</td>
+          <td style="font-weight:600;">${p.defense || 0}</td>
+          <td style="color:#6ea8fe; font-weight:600;">${p.playmaking || 0}</td>
+          <td style="color:var(--accent-amber); font-weight:600;">${p.saves || 0}</td>
           <td>${p.mvps}</td>
           <td><span class="rating-pill">${Number(p.rating).toFixed(1)}</span></td>
           <td>
@@ -1740,7 +1751,7 @@
     function deletePlayer(id) {
       const player = players.find(p => p.id === id);
       if (!player) return;
-      if (!confirm(`Remove ${player.name} (${player.roblox}) from RicochetFC?`)) return;
+      if (!confirm(`Remove ${player.name} from RicochetFC?`)) return;
       players = players.filter(p => p.id !== id);
       saveState();
       refreshAll();
@@ -1757,18 +1768,20 @@
         document.getElementById('playerFormTitle').textContent = `Edit Player: ${p.name}`;
         document.getElementById('editPlayerId').value = p.id;
         document.getElementById('pName').value = p.name;
-        document.getElementById('pRoblox').value = p.roblox;
-        document.getElementById('pNat').value = p.nationality;
+        document.getElementById('pRoblox').value = p.roblox || '';
         document.getElementById('pRole').value = p.role;
         document.getElementById('pStyle').value = p.playstyle;
         document.getElementById('pStatus').value = p.status;
         document.getElementById('pAvatar').value = p.avatar;
-        document.getElementById('pMatches').value = p.matches;
         document.getElementById('pGoals').value = p.goals;
         document.getElementById('pAssists').value = p.assists;
+        document.getElementById('pDefense').value = p.defense || 0;
+        document.getElementById('pPlaymaking').value = p.playmaking || 0;
+        document.getElementById('pSaves').value = p.saves || 0;
+        document.getElementById('pMvps').value = p.mvps;
+        document.getElementById('pMatches').value = p.matches;
         document.getElementById('pWins').value = p.wins;
         document.getElementById('pLosses').value = p.losses;
-        document.getElementById('pMvps').value = p.mvps;
         document.getElementById('pRating').value = p.rating;
 
         document.querySelectorAll('#posCheckboxes input[type=checkbox]').forEach(cb => {
@@ -1799,20 +1812,22 @@
       const playerData = {
         id: id || 'p_' + Date.now(),
         name: name,
-        roblox: document.getElementById('pRoblox').value.trim(),
-        nationality: document.getElementById('pNat').value.trim() || 'INT',
+        roblox: document.getElementById('pRoblox').value.trim() || `@${name.replace(/\s+/g, '')}`,
         role: document.getElementById('pRole').value,
         playstyle: document.getElementById('pStyle').value.trim(),
         status: document.getElementById('pStatus').value,
         positions: selectedPositions,
         avatar: avatarInput || getAvatarUrl(name),
-        matches: Number(document.getElementById('pMatches').value) || 0,
         goals: Number(document.getElementById('pGoals').value) || 0,
         assists: Number(document.getElementById('pAssists').value) || 0,
+        defense: Number(document.getElementById('pDefense').value) || 0,
+        playmaking: Number(document.getElementById('pPlaymaking').value) || 0,
+        saves: Number(document.getElementById('pSaves').value) || 0,
+        mvps: Number(document.getElementById('pMvps').value) || 0,
+        matches: Number(document.getElementById('pMatches').value) || 0,
         wins: Number(document.getElementById('pWins').value) || 0,
         losses: Number(document.getElementById('pLosses').value) || 0,
-        mvps: Number(document.getElementById('pMvps').value) || 0,
-        rating: Number(document.getElementById('pRating').value) || 7.5
+        rating: Number(document.getElementById('pRating').value) || 8.0
       };
 
       if (id) {
@@ -1834,7 +1849,6 @@
       const p = players.find(item => item.id === playerId);
       if (!p) return;
 
-      const winRate = p.matches > 0 ? ((p.wins / p.matches) * 100).toFixed(1) : '0.0';
       const goalContrib = p.goals + p.assists;
 
       document.getElementById('profileModalContent').innerHTML = `
@@ -1846,7 +1860,7 @@
               <h2 style="font-family:var(--font-display); font-size:1.85rem; font-weight:800;">${p.name}</h2>
               <span class="status-badge ${p.status === 'Active' ? 'status-active' : 'status-inactive'}">${p.status}</span>
             </div>
-            <div style="color:var(--accent-cyan); font-weight:600; font-size:0.9rem; margin: 2px 0 8px;">${p.roblox} • ${p.nationality} • ${p.role}</div>
+            <div style="color:var(--accent-cyan); font-weight:600; font-size:0.9rem; margin: 2px 0 8px;">${p.role}</div>
             <div>
               ${p.positions.map(pos => `<span class="pos-tag">${pos}</span>`).join('')}
               <span class="style-tag">${p.playstyle}</span>
@@ -1856,14 +1870,6 @@
 
         <div class="profile-stats-grid">
           <div class="p-stat-box">
-            <div class="p-stat-val" style="color:var(--accent-amber);">${Number(p.rating).toFixed(1)}</div>
-            <div class="p-stat-lbl">Rating</div>
-          </div>
-          <div class="p-stat-box">
-            <div class="p-stat-val">${p.matches}</div>
-            <div class="p-stat-lbl">Matches</div>
-          </div>
-          <div class="p-stat-box">
             <div class="p-stat-val" style="color:var(--accent-cyan);">${p.goals}</div>
             <div class="p-stat-lbl">Goals</div>
           </div>
@@ -1872,25 +1878,33 @@
             <div class="p-stat-lbl">Assists</div>
           </div>
           <div class="p-stat-box">
-            <div class="p-stat-val">${p.wins}</div>
-            <div class="p-stat-lbl">Wins</div>
+            <div class="p-stat-val">${p.defense || 0}</div>
+            <div class="p-stat-lbl">Defense</div>
           </div>
           <div class="p-stat-box">
-            <div class="p-stat-val">${p.losses}</div>
-            <div class="p-stat-lbl">Losses</div>
+            <div class="p-stat-val" style="color:#6ea8fe;">${p.playmaking || 0}</div>
+            <div class="p-stat-lbl">Playmaking</div>
           </div>
           <div class="p-stat-box">
-            <div class="p-stat-val">${winRate}%</div>
-            <div class="p-stat-lbl">Win Rate</div>
+            <div class="p-stat-val" style="color:var(--accent-amber);">${p.saves || 0}</div>
+            <div class="p-stat-lbl">Saves</div>
           </div>
           <div class="p-stat-box">
-            <div class="p-stat-val" style="color:var(--accent-amber);">${p.mvps}</div>
+            <div class="p-stat-val">${p.mvps}</div>
             <div class="p-stat-lbl">MVP Awards</div>
+          </div>
+          <div class="p-stat-box">
+            <div class="p-stat-val" style="color:var(--accent-amber);">${Number(p.rating).toFixed(1)}</div>
+            <div class="p-stat-lbl">Rating</div>
+          </div>
+          <div class="p-stat-box">
+            <div class="p-stat-val">${goalContrib}</div>
+            <div class="p-stat-lbl">Goals + Assists</div>
           </div>
         </div>
 
         <div style="background:var(--bg-secondary); padding:14px; border-radius:8px; border:1px solid var(--border-color); display:flex; justify-content:space-between; align-items:center;">
-          <span style="font-size:0.85rem; color:var(--text-secondary);">Total Goal Contributions (G+A): <strong style="color:#fff;">${goalContrib}</strong></span>
+          <span style="font-size:0.85rem; color:var(--text-secondary);">Playstyle: <strong style="color:#fff;">${p.playstyle}</strong></span>
           <button class="btn btn-cyan btn-sm" onclick="closeModal('profileModal'); openPlayerFormModal('${p.id}')">Edit Player Stats</button>
         </div>
       `;
@@ -1932,7 +1946,6 @@
         }).join('');
       });
 
-      // Render Position Depth Breakdown
       const positionCategories = [
         { code: 'ST', title: 'Striker (ST)' },
         { code: 'LW / RW', title: 'Wingers (LW / RW)', match: ['LW', 'RW'] },
@@ -2017,7 +2030,9 @@
 
     function renderMatchesView() {
       const sorted = [...matches].reverse();
-      document.getElementById('fullMatchList').innerHTML = sorted.map(m => renderMatchRowHTML(m, true)).join('');
+      document.getElementById('fullMatchList').innerHTML = sorted.length > 0
+        ? sorted.map(m => renderMatchRowHTML(m, true)).join('')
+        : `<div style="padding:28px; text-align:center; color:var(--text-muted); background:var(--bg-card); border-radius:10px; border:1px dashed var(--border-color);">No matches recorded yet. Use <strong>+ Log New Match</strong> to add fixtures.</div>`;
     }
 
     function openMatchModal() {
