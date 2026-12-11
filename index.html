@@ -1,0 +1,2076 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RICOCHETFC | Club Management & Analytics</title>
+  <!-- Google Fonts: Rajdhani & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Rajdhani:wght@600;700;800&display=swap" rel="stylesheet">
+  <!-- Chart.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    :root {
+      --bg-primary: #070a10;
+      --bg-secondary: #0d131f;
+      --bg-card: #121a2a;
+      --bg-card-hover: #172236;
+      --border-color: #1f2d47;
+      --accent-cyan: #00e5ff;
+      --accent-blue: #2979ff;
+      --accent-green: #00e676;
+      --accent-red: #ff3d57;
+      --accent-amber: #ffab00;
+      --text-primary: #f1f5f9;
+      --text-secondary: #94a3b8;
+      --text-muted: #64748b;
+      --font-display: 'Rajdhani', sans-serif;
+      --font-body: 'Inter', sans-serif;
+      --shadow-glow: 0 0 20px rgba(0, 229, 255, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      font-family: var(--font-body);
+      display: flex;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* Scrollbar */
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: var(--bg-primary); }
+    ::-webkit-scrollbar-thumb { background: var(--border-color); border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: var(--accent-blue); }
+
+    /* Sidebar */
+    .sidebar {
+      width: 260px;
+      background-color: var(--bg-secondary);
+      border-right: 1px solid var(--border-color);
+      display: flex;
+      flex-direction: column;
+      position: fixed;
+      top: 0;
+      bottom: 0;
+      left: 0;
+      z-index: 100;
+      transition: transform 0.3s ease;
+    }
+
+    .brand-box {
+      padding: 24px 20px;
+      border-bottom: 1px solid var(--border-color);
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .club-emblem {
+      width: 46px;
+      height: 46px;
+      flex-shrink: 0;
+      filter: drop-shadow(0 0 8px rgba(0, 229, 255, 0.4));
+    }
+
+    .brand-title {
+      font-family: var(--font-display);
+      font-size: 1.65rem;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+      color: #fff;
+      line-height: 1;
+    }
+
+    .brand-sub {
+      font-size: 0.72rem;
+      color: var(--accent-cyan);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-top: 4px;
+      font-weight: 600;
+    }
+
+    .nav-menu {
+      padding: 20px 12px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .nav-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 16px;
+      border-radius: 8px;
+      color: var(--text-secondary);
+      font-weight: 500;
+      font-size: 0.92rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      border: 1px solid transparent;
+    }
+
+    .nav-item:hover {
+      background-color: rgba(255, 255, 255, 0.04);
+      color: var(--text-primary);
+    }
+
+    .nav-item.active {
+      background: linear-gradient(90deg, rgba(0, 229, 255, 0.14) 0%, rgba(41, 121, 255, 0.04) 100%);
+      color: var(--accent-cyan);
+      border-color: rgba(0, 229, 255, 0.25);
+      font-weight: 600;
+    }
+
+    .nav-item svg {
+      width: 18px;
+      height: 18px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2;
+    }
+
+    .sidebar-footer {
+      padding: 16px;
+      border-top: 1px solid var(--border-color);
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(0, 230, 118, 0.1);
+      color: var(--accent-green);
+      border: 1px solid rgba(0, 230, 118, 0.3);
+      padding: 4px 10px;
+      border-radius: 20px;
+      font-size: 0.75rem;
+      font-weight: 600;
+    }
+
+    .pulse-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background-color: var(--accent-green);
+      box-shadow: 0 0 8px var(--accent-green);
+    }
+
+    /* Main Content */
+    .main-wrapper {
+      margin-left: 260px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    /* Top Header */
+    .topbar {
+      background-color: rgba(13, 19, 31, 0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-color);
+      padding: 18px 32px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      position: sticky;
+      top: 0;
+      z-index: 90;
+    }
+
+    .header-left h1 {
+      font-family: var(--font-display);
+      font-size: 1.8rem;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .header-left p {
+      color: var(--text-secondary);
+      font-size: 0.85rem;
+      margin-top: 2px;
+    }
+
+    .demo-badge {
+      background: rgba(255, 171, 0, 0.12);
+      color: var(--accent-amber);
+      border: 1px solid rgba(255, 171, 0, 0.35);
+      font-family: var(--font-body);
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 4px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    /* Buttons */
+    .btn {
+      padding: 9px 16px;
+      border-radius: 6px;
+      font-family: var(--font-body);
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid transparent;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.2s ease;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent-blue), #1e5bbf);
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(41, 121, 255, 0.25);
+    }
+
+    .btn-primary:hover {
+      filter: brightness(1.12);
+      transform: translateY(-1px);
+    }
+
+    .btn-cyan {
+      background: rgba(0, 229, 255, 0.12);
+      color: var(--accent-cyan);
+      border-color: rgba(0, 229, 255, 0.35);
+    }
+
+    .btn-cyan:hover {
+      background: rgba(0, 229, 255, 0.2);
+    }
+
+    .btn-outline {
+      background: transparent;
+      border-color: var(--border-color);
+      color: var(--text-secondary);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--text-secondary);
+      color: var(--text-primary);
+    }
+
+    .btn-danger {
+      background: rgba(255, 61, 87, 0.12);
+      color: var(--accent-red);
+      border-color: rgba(255, 61, 87, 0.35);
+    }
+
+    .btn-danger:hover {
+      background: rgba(255, 61, 87, 0.22);
+    }
+
+    .btn-sm {
+      padding: 5px 10px;
+      font-size: 0.78rem;
+    }
+
+    /* Container */
+    .content-area {
+      padding: 28px 32px;
+      max-width: 1560px;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    .view-section {
+      display: none;
+      animation: fadeIn 0.25s ease;
+    }
+
+    .view-section.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Demo Notice Banner */
+    .demo-banner {
+      background: linear-gradient(90deg, rgba(255, 171, 0, 0.08), rgba(18, 26, 42, 0.9));
+      border: 1px solid rgba(255, 171, 0, 0.25);
+      border-left: 4px solid var(--accent-amber);
+      padding: 12px 18px;
+      border-radius: 8px;
+      margin-bottom: 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+    }
+
+    .demo-banner strong {
+      color: var(--accent-amber);
+    }
+
+    /* KPI Grid */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 18px;
+      margin-bottom: 28px;
+    }
+
+    .kpi-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 20px;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .kpi-card:hover {
+      transform: translateY(-2px);
+      border-color: rgba(0, 229, 255, 0.4);
+      box-shadow: var(--shadow-glow);
+    }
+
+    .kpi-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 3px;
+      background: linear-gradient(90deg, var(--accent-cyan), var(--accent-blue));
+      opacity: 0.7;
+    }
+
+    .kpi-label {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: var(--text-secondary);
+      font-weight: 600;
+    }
+
+    .kpi-value {
+      font-family: var(--font-display);
+      font-size: 2.25rem;
+      font-weight: 800;
+      color: #fff;
+      margin: 6px 0 4px;
+      line-height: 1;
+    }
+
+    .kpi-sub {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    /* Charts Grid */
+    .charts-grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 20px;
+      margin-bottom: 28px;
+    }
+
+    .card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 22px;
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 18px;
+      gap: 12px;
+    }
+
+    .card-title {
+      font-family: var(--font-display);
+      font-size: 1.25rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      color: #fff;
+    }
+
+    .card-subtitle {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .col-span-4 { grid-column: span 4; }
+    .col-span-6 { grid-column: span 6; }
+    .col-span-8 { grid-column: span 8; }
+    .col-span-12 { grid-column: span 12; }
+
+    .chart-container {
+      position: relative;
+      height: 270px;
+      width: 100%;
+    }
+
+    /* Recent Matches List */
+    .match-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .match-item {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      padding: 12px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .match-badge {
+      padding: 4px 10px;
+      border-radius: 4px;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 0.85rem;
+      letter-spacing: 0.5px;
+    }
+
+    .match-win {
+      background: rgba(0, 230, 118, 0.14);
+      color: var(--accent-green);
+      border: 1px solid rgba(0, 230, 118, 0.3);
+    }
+
+    .match-loss {
+      background: rgba(255, 61, 87, 0.14);
+      color: var(--accent-red);
+      border: 1px solid rgba(255, 61, 87, 0.3);
+    }
+
+    /* Filters & Controls */
+    .toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+
+    .filter-group {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .input-control, .select-control {
+      background-color: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      color: var(--text-primary);
+      padding: 9px 14px;
+      border-radius: 6px;
+      font-family: var(--font-body);
+      font-size: 0.85rem;
+      outline: none;
+    }
+
+    .input-control:focus, .select-control:focus {
+      border-color: var(--accent-cyan);
+    }
+
+    /* Roster Table */
+    .table-responsive {
+      overflow-x: auto;
+      border-radius: 10px;
+      border: 1px solid var(--border-color);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background-color: var(--bg-card);
+      font-size: 0.86rem;
+    }
+
+    th {
+      background-color: var(--bg-secondary);
+      color: var(--text-secondary);
+      font-weight: 600;
+      text-transform: uppercase;
+      font-size: 0.74rem;
+      letter-spacing: 0.6px;
+      padding: 14px 16px;
+      text-align: left;
+      border-bottom: 1px solid var(--border-color);
+      white-space: nowrap;
+    }
+
+    td {
+      padding: 13px 16px;
+      border-bottom: 1px solid rgba(31, 45, 71, 0.6);
+      vertical-align: middle;
+    }
+
+    tr:hover td {
+      background-color: var(--bg-card-hover);
+    }
+
+    .player-cell {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
+    }
+
+    .player-avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 8px;
+      object-fit: cover;
+      border: 1px solid var(--border-color);
+      background-color: var(--bg-secondary);
+    }
+
+    .player-name {
+      font-weight: 600;
+      color: #fff;
+      transition: color 0.15s;
+    }
+
+    .player-cell:hover .player-name {
+      color: var(--accent-cyan);
+    }
+
+    .roblox-handle {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+    }
+
+    .pos-tag {
+      display: inline-block;
+      padding: 2px 7px;
+      border-radius: 4px;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 0.78rem;
+      background: rgba(41, 121, 255, 0.15);
+      color: #6ea8fe;
+      border: 1px solid rgba(41, 121, 255, 0.35);
+      margin-right: 4px;
+    }
+
+    .style-tag {
+      display: inline-block;
+      padding: 3px 8px;
+      border-radius: 4px;
+      font-size: 0.76rem;
+      background: rgba(0, 229, 255, 0.1);
+      color: var(--accent-cyan);
+      border: 1px solid rgba(0, 229, 255, 0.25);
+    }
+
+    .status-badge {
+      padding: 3px 8px;
+      border-radius: 12px;
+      font-size: 0.74rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .status-active {
+      background: rgba(0, 230, 118, 0.12);
+      color: var(--accent-green);
+      border: 1px solid rgba(0, 230, 118, 0.3);
+    }
+
+    .status-inactive {
+      background: rgba(148, 163, 184, 0.12);
+      color: var(--text-secondary);
+      border: 1px solid rgba(148, 163, 184, 0.3);
+    }
+
+    .rating-pill {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 1rem;
+      color: var(--accent-amber);
+    }
+
+    /* Tactical Pitch View */
+    .tactics-layout {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 24px;
+    }
+
+    .pitch-wrapper {
+      background: radial-gradient(circle at center, #113826 0%, #092116 100%);
+      border: 2px solid #1f5c3f;
+      border-radius: 14px;
+      padding: 24px;
+      position: relative;
+      min-height: 620px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: inset 0 0 40px rgba(0, 0, 0, 0.6);
+      overflow: hidden;
+    }
+
+    /* Pitch Markings */
+    .pitch-line-mid {
+      position: absolute;
+      top: 50%;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: rgba(255, 255, 255, 0.18);
+    }
+
+    .pitch-circle {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 120px;
+      height: 120px;
+      border: 2px solid rgba(255, 255, 255, 0.18);
+      border-radius: 50%;
+      transform: translate(-50%, -50%);
+    }
+
+    .pitch-box-top, .pitch-box-bottom {
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 240px;
+      height: 85px;
+      border: 2px solid rgba(255, 255, 255, 0.18);
+    }
+
+    .pitch-box-top { top: 0; border-top: none; }
+    .pitch-box-bottom { bottom: 0; border-bottom: none; }
+
+    .pitch-row {
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      z-index: 2;
+      padding: 12px 0;
+    }
+
+    .pitch-slot {
+      background: rgba(13, 19, 31, 0.9);
+      border: 1px solid var(--accent-cyan);
+      border-radius: 10px;
+      padding: 10px 12px;
+      width: 138px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.45);
+    }
+
+    .pitch-slot:hover, .pitch-slot.selected {
+      transform: scale(1.05);
+      border-color: #fff;
+      box-shadow: 0 0 18px rgba(0, 229, 255, 0.45);
+    }
+
+    .slot-pos {
+      font-family: var(--font-display);
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--accent-cyan);
+      letter-spacing: 1px;
+    }
+
+    .slot-avatar {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      margin: 6px auto;
+      border: 2px solid var(--accent-blue);
+      object-fit: cover;
+      display: block;
+    }
+
+    .slot-name {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #fff;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .slot-style {
+      font-size: 0.68rem;
+      color: var(--text-secondary);
+      margin-top: 2px;
+    }
+
+    /* Position Group Cards */
+    .pos-group-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      max-height: 620px;
+      overflow-y: auto;
+    }
+
+    .pos-group-card {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      padding: 12px 14px;
+    }
+
+    .pos-group-title {
+      font-family: var(--font-display);
+      font-weight: 700;
+      color: var(--accent-cyan);
+      font-size: 0.95rem;
+      margin-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .mini-player-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      padding: 4px 10px;
+      border-radius: 20px;
+      font-size: 0.78rem;
+      margin: 3px;
+      cursor: pointer;
+    }
+
+    .mini-player-chip:hover {
+      border-color: var(--accent-cyan);
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(4, 7, 13, 0.82);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 999;
+      padding: 20px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      width: 100%;
+      max-width: 680px;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 26px;
+      position: relative;
+      box-shadow: 0 24px 48px rgba(0, 0, 0, 0.65);
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 18px;
+      right: 18px;
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      color: var(--text-secondary);
+      width: 32px;
+      height: 32px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 1.1rem;
+    }
+
+    .modal-close:hover {
+      color: #fff;
+      border-color: var(--accent-red);
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+      margin-top: 16px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .form-group.full {
+      grid-column: span 2;
+    }
+
+    .form-group label {
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+      font-weight: 600;
+    }
+
+    .checkbox-positions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .pos-check-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      padding: 5px 10px;
+      border-radius: 6px;
+      font-size: 0.8rem;
+      cursor: pointer;
+    }
+
+    /* Profile Modal Specifics */
+    .profile-hero {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .profile-avatar-lg {
+      width: 92px;
+      height: 92px;
+      border-radius: 14px;
+      border: 2px solid var(--accent-cyan);
+      background: var(--bg-secondary);
+      object-fit: cover;
+    }
+
+    .profile-stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin: 20px 0;
+    }
+
+    .p-stat-box {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      padding: 12px;
+      text-align: center;
+    }
+
+    .p-stat-val {
+      font-family: var(--font-display);
+      font-size: 1.55rem;
+      font-weight: 800;
+      color: #fff;
+    }
+
+    .p-stat-lbl {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+    }
+
+    /* Responsive */
+    @media (max-width: 1100px) {
+      .col-span-4, .col-span-6, .col-span-8 { grid-column: span 12; }
+      .tactics-layout { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 820px) {
+      .sidebar { transform: translateX(-100%); }
+      .sidebar.open { transform: translateX(0); }
+      .main-wrapper { margin-left: 0; }
+      .form-grid { grid-template-columns: 1fr; }
+      .form-group.full { grid-column: span 1; }
+      .profile-stats-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- SIDEBAR NAVIGATION -->
+  <aside class="sidebar" id="sidebar">
+    <div class="brand-box">
+      <!-- Custom SVG RicochetFC Emblem -->
+      <svg class="club-emblem" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M32 4L56 14V32C56 46.5 45.6 56.8 32 61C18.4 56.8 8 46.5 8 32V14L32 4Z" fill="#0D131F" stroke="#00E5FF" stroke-width="3"/>
+        <path d="M32 10L50 17.5V31.5C50 42.8 42.1 50.9 32 54.5C21.9 50.9 14 42.8 14 31.5V17.5L32 10Z" fill="url(#shieldGrad)" fill-opacity="0.25"/>
+        <path d="M22 42L38 26L26 26L42 16" stroke="#00E5FF" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="42" cy="16" r="3" fill="#00E676"/>
+        <defs>
+          <linearGradient id="shieldGrad" x1="14" y1="10" x2="50" y2="54" gradientUnits="userSpaceOnUse">
+            <stop stop-color="#00E5FF"/>
+            <stop offset="1" stop-color="#2979FF"/>
+          </linearGradient>
+        </defs>
+      </svg>
+      <div>
+        <div class="brand-title">RICOCHETFC</div>
+        <div class="brand-sub">Azure Latch Division</div>
+      </div>
+    </div>
+
+    <nav class="nav-menu">
+      <div class="nav-item active" data-view="overview" onclick="switchView('overview', this)">
+        <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+        Club Overview
+      </div>
+      <div class="nav-item" data-view="roster" onclick="switchView('roster', this)">
+        <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        Player Database
+      </div>
+      <div class="nav-item" data-view="formation" onclick="switchView('formation', this)">
+        <svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="18" rx="2"/><line x1="12" y1="3" x2="12" y2="21"/><circle cx="12" cy="12" r="3"/></svg>
+        Positions & Formation
+      </div>
+      <div class="nav-item" data-view="matches" onclick="switchView('matches', this)">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polygon points="12 6 15.5 10.5 14 16 10 16 8.5 10.5 12 6"/></svg>
+        Match Log & History
+      </div>
+    </nav>
+
+    <div class="sidebar-footer">
+      <div style="margin-bottom: 10px;">
+        <span class="status-pill"><span class="pulse-dot"></span> CLUB ACTIVE • COMPETITIVE</span>
+      </div>
+      <div>Platform: <strong>Roblox (Azure Latch)</strong></div>
+      <div style="margin-top: 4px;">Storage: LocalStorage Synced</div>
+    </div>
+  </aside>
+
+  <!-- MAIN WRAPPER -->
+  <div class="main-wrapper">
+    <!-- TOP HEADER -->
+    <header class="topbar">
+      <div class="header-left">
+        <h1>
+          RICOCHETFC
+          <span class="demo-badge">Fictional Demo Data</span>
+        </h1>
+        <p>Built on teamwork. Defined by performance.</p>
+      </div>
+      <div class="header-actions">
+        <button class="btn btn-cyan" onclick="openMatchModal()">+ Log Match</button>
+        <button class="btn btn-primary" onclick="openPlayerFormModal()">+ Add Player</button>
+        <button class="btn btn-outline btn-sm" onclick="resetDemoData()" title="Restore default demo roster">Reset Demo</button>
+      </div>
+    </header>
+
+    <!-- CONTENT AREA -->
+    <main class="content-area">
+
+      <!-- DEMO NOTICE -->
+      <div class="demo-banner">
+        <div>
+          <strong>DEMO ENVIRONMENT NOTICE:</strong> All initial players, Roblox handles, match logs, and statistics shown below are fictional placeholder data for demonstration purposes. Any edits you make are saved automatically in your browser's LocalStorage.
+        </div>
+        <span id="headerPlayerCount" style="color: var(--accent-cyan); font-weight: 600;">12 Registered Players</span>
+      </div>
+
+      <!-- ========================================== -->
+      <!-- VIEW 1: CLUB OVERVIEW                      -->
+      <!-- ========================================== -->
+      <section id="view-overview" class="view-section active">
+        <!-- KPI Cards -->
+        <div class="kpi-grid" id="kpiGrid"></div>
+
+        <!-- Charts Row 1 -->
+        <div class="charts-grid">
+          <div class="card col-span-4">
+            <div class="card-header">
+              <div>
+                <div class="card-title">Club Win / Loss Record</div>
+                <div class="card-subtitle">Competitive match outcome ratio</div>
+              </div>
+            </div>
+            <div class="chart-container">
+              <canvas id="winLossChart"></canvas>
+            </div>
+          </div>
+
+          <div class="card col-span-8">
+            <div class="card-header">
+              <div>
+                <div class="card-title">Goals Scored Over Time</div>
+                <div class="card-subtitle">Club goals vs. conceded across recent matches</div>
+              </div>
+            </div>
+            <div class="chart-container">
+              <canvas id="goalsTimeChart"></canvas>
+            </div>
+          </div>
+
+          <!-- Charts Row 2 -->
+          <div class="card col-span-6">
+            <div class="card-header">
+              <div>
+                <div class="card-title">Player Performance Comparison</div>
+                <div class="card-subtitle">Top 6 players by Performance Rating</div>
+              </div>
+            </div>
+            <div class="chart-container">
+              <canvas id="performanceChart"></canvas>
+            </div>
+          </div>
+
+          <div class="card col-span-6">
+            <div class="card-header">
+              <div>
+                <div class="card-title">Individual Player Contributions</div>
+                <div class="card-subtitle">Goals & Assists breakdown (Top contributors)</div>
+              </div>
+            </div>
+            <div class="chart-container">
+              <canvas id="contributionsChart"></canvas>
+            </div>
+          </div>
+
+          <!-- Charts Row 3 & Recent Matches -->
+          <div class="card col-span-4">
+            <div class="card-header">
+              <div>
+                <div class="card-title">Position Distribution</div>
+                <div class="card-subtitle">Squad depth by primary role</div>
+              </div>
+            </div>
+            <div class="chart-container">
+              <canvas id="positionChart"></canvas>
+            </div>
+          </div>
+
+          <div class="card col-span-8">
+            <div class="card-header">
+              <div>
+                <div class="card-title">Recent Match Activity</div>
+                <div class="card-subtitle">Latest Azure Latch fixtures & scrims</div>
+              </div>
+              <button class="btn btn-outline btn-sm" onclick="switchView('matches', document.querySelector('[data-view=matches]'))">View All</button>
+            </div>
+            <div class="match-list" id="overviewRecentMatches"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================================== -->
+      <!-- VIEW 2: PLAYER DATABASE / CLUB ROSTER      -->
+      <!-- ========================================== -->
+      <section id="view-roster" class="view-section">
+        <div class="toolbar">
+          <div class="filter-group">
+            <input type="text" id="rosterSearch" class="input-control" placeholder="Search player, Roblox handle, playstyle..." oninput="renderRosterTable()" />
+            <select id="rosterPosFilter" class="select-control" onchange="renderRosterTable()">
+              <option value="ALL">All Positions</option>
+              <option value="ST">Striker (ST)</option>
+              <option value="LW">Left Winger (LW)</option>
+              <option value="RW">Right Winger (RW)</option>
+              <option value="CAM">Attacking Mid (CAM)</option>
+              <option value="CM">Central Mid (CM)</option>
+              <option value="CDM">Defensive Mid (CDM)</option>
+              <option value="CB">Center Back (CB)</option>
+              <option value="LB">Left Back (LB)</option>
+              <option value="RB">Right Back (RB)</option>
+              <option value="GK">Goalkeeper (GK)</option>
+            </select>
+            <select id="rosterStatusFilter" class="select-control" onchange="renderRosterTable()">
+              <option value="ALL">All Statuses</option>
+              <option value="Active">Active Only</option>
+              <option value="Inactive">Inactive Only</option>
+            </select>
+          </div>
+          <button class="btn btn-primary" onclick="openPlayerFormModal()">+ Register New Player</button>
+        </div>
+
+        <div class="table-responsive">
+          <table>
+            <thead>
+              <tr>
+                <th>Player / Roblox ID</th>
+                <th>Positions</th>
+                <th>Role & Playstyle</th>
+                <th>Nat</th>
+                <th>MP</th>
+                <th>G</th>
+                <th>A</th>
+                <th>W-L</th>
+                <th>MVPs</th>
+                <th>Rating</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="rosterTableBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ========================================== -->
+      <!-- VIEW 3: POSITIONS & TACTICAL FORMATION     -->
+      <!-- ========================================== -->
+      <section id="view-formation" class="view-section">
+        <div class="toolbar">
+          <div>
+            <h2 class="card-title" style="font-size: 1.5rem;">Starting Lineup & Position Depth</h2>
+            <p class="card-subtitle">Click any pitch slot below to assign or swap an active RicochetFC player.</p>
+          </div>
+          <div class="filter-group" id="slotAssignBar" style="display:none; align-items:center; background: var(--bg-card); padding: 8px 14px; border-radius: 8px; border: 1px solid var(--accent-cyan);">
+            <span id="selectedSlotLabel" style="font-size:0.85rem; font-weight:600; color:var(--accent-cyan);">Assigning Slot:</span>
+            <select id="slotPlayerSelect" class="select-control"></select>
+            <button class="btn btn-primary btn-sm" onclick="confirmSlotAssignment()">Assign</button>
+          </div>
+        </div>
+
+        <div class="tactics-layout">
+          <!-- Visual Pitch (4-3-3 Attacking Formation) -->
+          <div class="pitch-wrapper" id="pitchContainer">
+            <div class="pitch-line-mid"></div>
+            <div class="pitch-circle"></div>
+            <div class="pitch-box-top"></div>
+            <div class="pitch-box-bottom"></div>
+
+            <!-- Forward Line -->
+            <div class="pitch-row" id="pitch-row-fwd"></div>
+            <!-- Attacking / Central Midfield -->
+            <div class="pitch-row" id="pitch-row-mid"></div>
+            <!-- Defensive Line -->
+            <div class="pitch-row" id="pitch-row-def"></div>
+            <!-- Goalkeeper -->
+            <div class="pitch-row" id="pitch-row-gk"></div>
+          </div>
+
+          <!-- Positional Categorization Breakdown -->
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <div class="card-title">Squad Depth by Position</div>
+                <div class="card-subtitle">Players listed under all assigned positions</div>
+              </div>
+            </div>
+            <div class="pos-group-list" id="positionDepthContainer"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================================== -->
+      <!-- VIEW 4: MATCH LOG                          -->
+      <!-- ========================================== -->
+      <section id="view-matches" class="view-section">
+        <div class="toolbar">
+          <div>
+            <h2 class="card-title" style="font-size: 1.5rem;">Club Match History</h2>
+            <p class="card-subtitle">Track competitive fixtures, scorelines, and club progression.</p>
+          </div>
+          <button class="btn btn-cyan" onclick="openMatchModal()">+ Log New Match</button>
+        </div>
+        <div class="match-list" id="fullMatchList"></div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- ========================================== -->
+  <!-- MODAL 1: DETAILED PLAYER PROFILE           -->
+  <!-- ========================================== -->
+  <div class="modal-backdrop" id="profileModal" onclick="closeModalOnBackdrop(event, 'profileModal')">
+    <div class="modal-box" id="profileModalContent"></div>
+  </div>
+
+  <!-- ========================================== -->
+  <!-- MODAL 2: ADD / EDIT PLAYER FORM            -->
+  <!-- ========================================== -->
+  <div class="modal-backdrop" id="playerFormModal" onclick="closeModalOnBackdrop(event, 'playerFormModal')">
+    <div class="modal-box">
+      <button class="modal-close" onclick="closeModal('playerFormModal')">&times;</button>
+      <h2 class="card-title" id="playerFormTitle" style="font-size: 1.5rem;">Register Player</h2>
+      <p class="card-subtitle">Update player metadata, Azure Latch playstyle, and competitive metrics.</p>
+
+      <form id="playerForm" onsubmit="savePlayerForm(event)">
+        <input type="hidden" id="editPlayerId" />
+        <div class="form-grid">
+          <div class="form-group">
+            <label>Player Display Name *</label>
+            <input type="text" id="pName" class="input-control" required placeholder="e.g., Kaelen Vance" />
+          </div>
+          <div class="form-group">
+            <label>Roblox Username *</label>
+            <input type="text" id="pRoblox" class="input-control" required placeholder="e.g., @KaelenStriker_RBX" />
+          </div>
+          <div class="form-group">
+            <label>Nationality (Code / Country)</label>
+            <input type="text" id="pNat" class="input-control" value="USA" placeholder="e.g., USA, JPN, UK, BRA" />
+          </div>
+          <div class="form-group">
+            <label>Club Role</label>
+            <select id="pRole" class="select-control">
+              <option value="Captain">Captain</option>
+              <option value="Vice-Captain">Vice-Captain</option>
+              <option value="Starter" selected>Starter</option>
+              <option value="Rotation">Rotation</option>
+              <option value="Academy / Trial">Academy / Trial</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Azure Latch Playstyle / Character *</label>
+            <input type="text" id="pStyle" class="input-control" required placeholder="e.g., Isagi / Direct Shot" />
+          </div>
+          <div class="form-group">
+            <label>Status</label>
+            <select id="pStatus" class="select-control">
+              <option value="Active">Active</option>
+              <option value="Inactive">Inactive</option>
+            </select>
+          </div>
+
+          <div class="form-group full">
+            <label>Assigned Positions (Select one or more) *</label>
+            <div class="checkbox-positions" id="posCheckboxes">
+              <label class="pos-check-label"><input type="checkbox" value="ST"> ST</label>
+              <label class="pos-check-label"><input type="checkbox" value="LW"> LW</label>
+              <label class="pos-check-label"><input type="checkbox" value="RW"> RW</label>
+              <label class="pos-check-label"><input type="checkbox" value="CAM"> CAM</label>
+              <label class="pos-check-label"><input type="checkbox" value="CM"> CM</label>
+              <label class="pos-check-label"><input type="checkbox" value="CDM"> CDM</label>
+              <label class="pos-check-label"><input type="checkbox" value="CB"> CB</label>
+              <label class="pos-check-label"><input type="checkbox" value="LB"> LB</label>
+              <label class="pos-check-label"><input type="checkbox" value="RB"> RB</label>
+              <label class="pos-check-label"><input type="checkbox" value="GK"> GK</label>
+            </div>
+          </div>
+
+          <div class="form-group full">
+            <label>Avatar URL (Optional - auto-generated if left blank)</label>
+            <input type="text" id="pAvatar" class="input-control" placeholder="https://..." />
+          </div>
+
+          <div class="form-group">
+            <label>Matches Played</label>
+            <input type="number" id="pMatches" class="input-control" min="0" value="0" />
+          </div>
+          <div class="form-group">
+            <label>Goals</label>
+            <input type="number" id="pGoals" class="input-control" min="0" value="0" />
+          </div>
+          <div class="form-group">
+            <label>Assists</label>
+            <input type="number" id="pAssists" class="input-control" min="0" value="0" />
+          </div>
+          <div class="form-group">
+            <label>Wins</label>
+            <input type="number" id="pWins" class="input-control" min="0" value="0" />
+          </div>
+          <div class="form-group">
+            <label>Losses</label>
+            <input type="number" id="pLosses" class="input-control" min="0" value="0" />
+          </div>
+          <div class="form-group">
+            <label>MVP Awards</label>
+            <input type="number" id="pMvps" class="input-control" min="0" value="0" />
+          </div>
+          <div class="form-group full">
+            <label>Performance Rating (1.0 - 10.0)</label>
+            <input type="number" id="pRating" class="input-control" step="0.1" min="1" max="10" value="7.5" />
+          </div>
+        </div>
+
+        <div style="display:flex; justify-content:flex-end; gap:10px; margin-top:22px;">
+          <button type="button" class="btn btn-outline" onclick="closeModal('playerFormModal')">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Player Record</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ========================================== -->
+  <!-- MODAL 3: LOG MATCH MODAL                   -->
+  <!-- ========================================== -->
+  <div class="modal-backdrop" id="matchModal" onclick="closeModalOnBackdrop(event, 'matchModal')">
+    <div class="modal-box" style="max-width: 480px;">
+      <button class="modal-close" onclick="closeModal('matchModal')">&times;</button>
+      <h2 class="card-title" style="font-size: 1.4rem;">Log Competitive Match</h2>
+      <p class="card-subtitle">Record a new RicochetFC fixture result.</p>
+
+      <form onsubmit="saveMatchForm(event)">
+        <div class="form-grid">
+          <div class="form-group full">
+            <label>Opponent Club Name *</label>
+            <input type="text" id="mOpponent" class="input-control" required placeholder="e.g., BlueLock Vanguard" />
+          </div>
+          <div class="form-group">
+            <label>RicochetFC Goals *</label>
+            <input type="number" id="mGoalsFor" class="input-control" min="0" required value="3" />
+          </div>
+          <div class="form-group">
+            <label>Opponent Goals *</label>
+            <input type="number" id="mGoalsAgainst" class="input-control" min="0" required value="1" />
+          </div>
+          <div class="form-group">
+            <label>Match Date *</label>
+            <input type="date" id="mDate" class="input-control" required />
+          </div>
+          <div class="form-group">
+            <label>Match MVP</label>
+            <select id="mMvp" class="select-control"></select>
+          </div>
+        </div>
+        <div style="display:flex; justify-content:flex-end; gap:10px; margin-top:22px;">
+          <button type="button" class="btn btn-outline" onclick="closeModal('matchModal')">Cancel</button>
+          <button type="submit" class="btn btn-cyan">Save Match</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================
+    // 1. INITIAL FICTIONAL DEMO DATA (12 PLAYERS + MATCH LOGS)
+    // =========================================================
+    const STORAGE_KEYS = {
+      PLAYERS: 'ricochetfc_players_v1',
+      MATCHES: 'ricochetfc_matches_v1',
+      LINEUP: 'ricochetfc_lineup_v1'
+    };
+
+    function getAvatarUrl(seed) {
+      return `https://api.dicebear.com/7.x/bottts-neutral/svg?seed=${encodeURIComponent(seed)}&backgroundColor=0d131f`;
+    }
+
+    const DEFAULT_PLAYERS = [
+      { id: 'p1', name: 'Kaelen Vance', roblox: '@VanceStriker', avatar: getAvatarUrl('Kaelen'), positions: ['ST', 'CF'], nationality: 'USA', role: 'Captain', playstyle: 'Isagi / Spatial Direct', matches: 34, goals: 29, assists: 14, wins: 25, losses: 9, mvps: 9, rating: 9.4, status: 'Active' },
+      { id: 'p2', name: 'Ren Takahashi', roblox: '@RenDribbleRBX', avatar: getAvatarUrl('Ren'), positions: ['LW', 'CAM'], nationality: 'JPN', role: 'Vice-Captain', playstyle: 'Bachira / Elastico Flow', matches: 32, goals: 18, assists: 22, wins: 24, losses: 8, mvps: 7, rating: 9.1, status: 'Active' },
+      { id: 'p3', name: 'Dante Sterling', roblox: '@DanteKing09', avatar: getAvatarUrl('Dante'), positions: ['RW', 'ST'], nationality: 'UK', role: 'Starter', playstyle: 'Barou / Predator Shot', matches: 30, goals: 24, assists: 8, wins: 22, losses: 8, mvps: 6, rating: 8.9, status: 'Active' },
+      { id: 'p4', name: 'Soren Lindqvist', roblox: '@SorenVision', avatar: getAvatarUrl('Soren'), positions: ['CAM', 'CM'], nationality: 'SWE', role: 'Starter', playstyle: 'Sae / Metavision Pass', matches: 34, goals: 11, assists: 27, wins: 25, losses: 9, mvps: 5, rating: 9.0, status: 'Active' },
+      { id: 'p5', name: 'Mateo Silva', roblox: '@MateoTempo', avatar: getAvatarUrl('Mateo'), positions: ['CM', 'CDM'], nationality: 'BRA', role: 'Starter', playstyle: 'Reo / Chameleon Copy', matches: 29, goals: 7, assists: 15, wins: 21, losses: 8, mvps: 3, rating: 8.5, status: 'Active' },
+      { id: 'p6', name: 'Viktor Krumov', roblox: '@ViktorWall', avatar: getAvatarUrl('Viktor'), positions: ['CDM', 'CB'], nationality: 'GER', role: 'Starter', playstyle: 'Kunigami / Power Press', matches: 31, goals: 5, assists: 9, wins: 23, losses: 8, mvps: 2, rating: 8.6, status: 'Active' },
+      { id: 'p7', name: 'Liam O’Connor', roblox: '@LiamSpeedster', avatar: getAvatarUrl('Liam'), positions: ['LB', 'LW'], nationality: 'IRL', role: 'Starter', playstyle: 'Chigiri / Red Panther', matches: 28, goals: 4, assists: 12, wins: 20, losses: 8, mvps: 2, rating: 8.3, status: 'Active' },
+      { id: 'p8', name: 'Tariq Al-Mansoor', roblox: '@TariqLockdown', avatar: getAvatarUrl('Tariq'), positions: ['CB', 'CDM'], nationality: 'UAE', role: 'Starter', playstyle: 'Aiku / Snake Intercept', matches: 33, goals: 3, assists: 4, wins: 24, losses: 9, mvps: 4, rating: 8.8, status: 'Active' },
+      { id: 'p9', name: 'Lucas Moreau', roblox: '@MoreauShield', avatar: getAvatarUrl('Lucas'), positions: ['CB'], nationality: 'FRA', role: 'Starter', playstyle: 'Niko / Watchtower', matches: 27, goals: 2, assists: 5, wins: 19, losses: 8, mvps: 1, rating: 8.2, status: 'Active' },
+      { id: 'p10', name: 'Devon Brooks', roblox: '@DevonOverlap', avatar: getAvatarUrl('Devon'), positions: ['RB', 'RW'], nationality: 'CAN', role: 'Starter', playstyle: 'Kurona / Planet Hotline', matches: 26, goals: 3, assists: 11, wins: 19, losses: 7, mvps: 1, rating: 8.1, status: 'Active' },
+      { id: 'p11', name: 'Haruto Sato', roblox: '@HarutoReflex', avatar: getAvatarUrl('Haruto'), positions: ['GK'], nationality: 'JPN', role: 'Starter', playstyle: 'Gagamaru / Beast Reflex', matches: 34, goals: 0, assists: 2, wins: 25, losses: 9, mvps: 5, rating: 9.2, status: 'Active' },
+      { id: 'p12', name: 'Zane Mercer', roblox: '@ZaneTrapRBX', avatar: getAvatarUrl('Zane'), positions: ['ST', 'CAM'], nationality: 'AUS', role: 'Rotation', playstyle: 'Nagi / Zero Reset Trap', matches: 16, goals: 10, assists: 6, wins: 11, losses: 5, mvps: 2, rating: 8.4, status: 'Inactive' }
+    ];
+
+    const DEFAULT_MATCHES = [
+      { id: 'm1', date: '2026-11-28', opponent: 'Apex Strikers FC', goalsFor: 4, goalsAgainst: 2, mvp: 'Kaelen Vance' },
+      { id: 'm2', date: '2026-12-01', opponent: 'Neo Egoist XI', goalsFor: 3, goalsAgainst: 1, mvp: 'Soren Lindqvist' },
+      { id: 'm3', date: '2026-12-03', opponent: 'Vortex Latch Club', goalsFor: 2, goalsAgainst: 3, mvp: 'Haruto Sato' },
+      { id: 'm4', date: '2026-12-05', opponent: 'BlueLock United', goalsFor: 5, goalsAgainst: 1, mvp: 'Dante Sterling' },
+      { id: 'm5', date: '2026-12-07', opponent: 'Phantom Pitch', goalsFor: 3, goalsAgainst: 0, mvp: 'Tariq Al-Mansoor' },
+      { id: 'm6', date: '2026-12-09', opponent: 'Crimson Zenith', goalsFor: 4, goalsAgainst: 2, mvp: 'Ren Takahashi' }
+    ];
+
+    const DEFAULT_LINEUP = {
+      LW: 'p2', ST: 'p1', RW: 'p3',
+      CAM: 'p4', CM: 'p5', CDM: 'p6',
+      LB: 'p7', CB1: 'p8', CB2: 'p9', RB: 'p10',
+      GK: 'p11'
+    };
+
+    // State
+    let players = [];
+    let matches = [];
+    let lineup = {};
+    let charts = {};
+    let selectedPitchSlot = null;
+
+    // =========================================================
+    // 2. LOCALSTORAGE MANAGEMENT
+    // =========================================================
+    function loadState() {
+      const savedPlayers = localStorage.getItem(STORAGE_KEYS.PLAYERS);
+      const savedMatches = localStorage.getItem(STORAGE_KEYS.MATCHES);
+      const savedLineup = localStorage.getItem(STORAGE_KEYS.LINEUP);
+
+      players = savedPlayers ? JSON.parse(savedPlayers) : JSON.parse(JSON.stringify(DEFAULT_PLAYERS));
+      matches = savedMatches ? JSON.parse(savedMatches) : JSON.parse(JSON.stringify(DEFAULT_MATCHES));
+      lineup = savedLineup ? JSON.parse(savedLineup) : JSON.parse(JSON.stringify(DEFAULT_LINEUP));
+    }
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEYS.PLAYERS, JSON.stringify(players));
+      localStorage.setItem(STORAGE_KEYS.MATCHES, JSON.stringify(matches));
+      localStorage.setItem(STORAGE_KEYS.LINEUP, JSON.stringify(lineup));
+    }
+
+    function resetDemoData() {
+      if (!confirm('Reset all players, lineup, and match logs back to the original RicochetFC demo data?')) return;
+      localStorage.removeItem(STORAGE_KEYS.PLAYERS);
+      localStorage.removeItem(STORAGE_KEYS.MATCHES);
+      localStorage.removeItem(STORAGE_KEYS.LINEUP);
+      loadState();
+      refreshAll();
+    }
+
+    // =========================================================
+    // 3. NAVIGATION
+    // =========================================================
+    function switchView(viewName, navEl) {
+      document.querySelectorAll('.view-section').forEach(sec => sec.classList.remove('active'));
+      document.getElementById(`view-${viewName}`).classList.add('active');
+
+      document.querySelectorAll('.nav-item').forEach(item => item.classList.remove('active'));
+      if (navEl) navEl.classList.add('active');
+
+      if (viewName === 'overview') renderCharts();
+      if (viewName === 'formation') renderFormationView();
+    }
+
+    // =========================================================
+    // 4. OVERVIEW & ANALYTICS ENGINE
+    // =========================================================
+    function calculateClubStats() {
+      const totalPlayers = players.length;
+      const activePlayers = players.filter(p => p.status === 'Active').length;
+      const totalMatches = matches.length;
+      const totalWins = matches.filter(m => m.goalsFor > m.goalsAgainst).length;
+      const totalLosses = matches.filter(m => m.goalsFor < m.goalsAgainst).length;
+      const winPct = totalMatches > 0 ? ((totalWins / totalMatches) * 100).toFixed(1) : '0.0';
+
+      // Aggregate Goals & Assists from player database (plus match log fallback)
+      const totalGoals = players.reduce((sum, p) => sum + (Number(p.goals) || 0), 0);
+      const totalAssists = players.reduce((sum, p) => sum + (Number(p.assists) || 0), 0);
+
+      return { totalPlayers, activePlayers, totalMatches, totalWins, totalLosses, winPct, totalGoals, totalAssists };
+    }
+
+    function renderOverview() {
+      const stats = calculateClubStats();
+      document.getElementById('headerPlayerCount').textContent = `${stats.totalPlayers} Registered Players`;
+
+      const kpis = [
+        { label: 'Total Registered Players', value: stats.totalPlayers, sub: 'Full RicochetFC squad' },
+        { label: 'Active Players', value: stats.activePlayers, sub: `${stats.totalPlayers - stats.activePlayers} Inactive / Reserve` },
+        { label: 'Total Matches Played', value: stats.totalMatches, sub: 'Logged club fixtures' },
+        { label: 'Total Wins', value: stats.totalWins, sub: 'Competitive victories' },
+        { label: 'Total Losses', value: stats.totalLosses, sub: 'Matches lost' },
+        { label: 'Win Percentage', value: `${stats.winPct}%`, sub: 'Overall club win rate' },
+        { label: 'Total Goals', value: stats.totalGoals, sub: 'Cumulative roster goals' },
+        { label: 'Total Assists', value: stats.totalAssists, sub: 'Cumulative roster assists' }
+      ];
+
+      document.getElementById('kpiGrid').innerHTML = kpis.map(k => `
+        <div class="kpi-card">
+          <div class="kpi-label">${k.label}</div>
+          <div class="kpi-value">${k.value}</div>
+          <div class="kpi-sub">${k.sub}</div>
+        </div>
+      `).join('');
+
+      // Recent Matches on Overview
+      const recent = [...matches].reverse().slice(0, 4);
+      document.getElementById('overviewRecentMatches').innerHTML = recent.map(m => renderMatchRowHTML(m, false)).join('');
+
+      renderCharts();
+    }
+
+    function renderCharts() {
+      const stats = calculateClubStats();
+      const draws = matches.filter(m => m.goalsFor === m.goalsAgainst).length;
+
+      // Common Chart.js styling
+      Chart.defaults.color = '#94a3b8';
+      Chart.defaults.font.family = "'Inter', sans-serif";
+
+      // 1. Club Win/Loss Record
+      destroyChart('winLossChart');
+      charts.winLossChart = new Chart(document.getElementById('winLossChart'), {
+        type: 'doughnut',
+        data: {
+          labels: ['Wins', 'Losses', 'Draws'],
+          datasets: [{
+            data: [stats.totalWins, stats.totalLosses, draws],
+            backgroundColor: ['#00e676', '#ff3d57', '#ffab00'],
+            borderColor: '#121a2a',
+            borderWidth: 3
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          cutout: '68%',
+          plugins: { legend: { position: 'bottom' } }
+        }
+      });
+
+      // 2. Goals Scored Over Time
+      destroyChart('goalsTimeChart');
+      const sortedMatches = [...matches].sort((a, b) => a.date.localeCompare(b.date));
+      charts.goalsTimeChart = new Chart(document.getElementById('goalsTimeChart'), {
+        type: 'line',
+        data: {
+          labels: sortedMatches.map(m => `${m.date} (vs ${m.opponent})`),
+          datasets: [
+            {
+              label: 'RicochetFC Goals',
+              data: sortedMatches.map(m => m.goalsFor),
+              borderColor: '#00e5ff',
+              backgroundColor: 'rgba(0, 229, 255, 0.15)',
+              fill: true,
+              tension: 0.35,
+              pointRadius: 4
+            },
+            {
+              label: 'Goals Conceded',
+              data: sortedMatches.map(m => m.goalsAgainst),
+              borderColor: '#ff3d57',
+              backgroundColor: 'transparent',
+              borderDash: [5, 5],
+              tension: 0.35,
+              pointRadius: 4
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          scales: {
+            y: { beginAtZero: true, grid: { color: '#1f2d47' }, ticks: { stepSize: 1 } },
+            x: { grid: { display: false } }
+          }
+        }
+      });
+
+      // 3. Player Performance Comparison (Top 6 by Rating)
+      destroyChart('performanceChart');
+      const topRated = [...players].sort((a, b) => b.rating - a.rating).slice(0, 6);
+      charts.performanceChart = new Chart(document.getElementById('performanceChart'), {
+        type: 'bar',
+        data: {
+          labels: topRated.map(p => p.name),
+          datasets: [{
+            label: 'Performance Rating',
+            data: topRated.map(p => p.rating),
+            backgroundColor: '#2979ff',
+            borderRadius: 6
+          }]
+        },
+        options: {
+          indexAxis: 'y',
+          responsive: true,
+          maintainAspectRatio: false,
+          scales: {
+            x: { min: 0, max: 10, grid: { color: '#1f2d47' } },
+            y: { grid: { display: false } }
+          },
+          plugins: { legend: { display: false } }
+        }
+      });
+
+      // 4. Individual Player Contributions (Top 6 G+A)
+      destroyChart('contributionsChart');
+      const topContrib = [...players].sort((a, b) => (b.goals + b.assists) - (a.goals + a.assists)).slice(0, 6);
+      charts.contributionsChart = new Chart(document.getElementById('contributionsChart'), {
+        type: 'bar',
+        data: {
+          labels: topContrib.map(p => p.name),
+          datasets: [
+            { label: 'Goals', data: topContrib.map(p => p.goals), backgroundColor: '#00e5ff', borderRadius: 4 },
+            { label: 'Assists', data: topContrib.map(p => p.assists), backgroundColor: '#00e676', borderRadius: 4 }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          scales: {
+            x: { stacked: true, grid: { display: false } },
+            y: { stacked: true, beginAtZero: true, grid: { color: '#1f2d47' } }
+          }
+        }
+      });
+
+      // 5. Player Position Distribution
+      destroyChart('positionChart');
+      const posGroups = { Forward: 0, Midfield: 0, Defense: 0, Goalkeeper: 0 };
+      players.forEach(p => {
+        const primary = p.positions[0] || 'CM';
+        if (['ST', 'CF', 'LW', 'RW'].includes(primary)) posGroups.Forward++;
+        else if (['CAM', 'CM', 'CDM'].includes(primary)) posGroups.Midfield++;
+        else if (['CB', 'LB', 'RB'].includes(primary)) posGroups.Defense++;
+        else if (primary === 'GK') posGroups.Goalkeeper++;
+      });
+
+      charts.positionChart = new Chart(document.getElementById('positionChart'), {
+        type: 'polarArea',
+        data: {
+          labels: Object.keys(posGroups),
+          datasets: [{
+            data: Object.values(posGroups),
+            backgroundColor: [
+              'rgba(0, 229, 255, 0.65)',
+              'rgba(41, 121, 255, 0.65)',
+              'rgba(0, 230, 118, 0.65)',
+              'rgba(255, 171, 0, 0.65)'
+            ],
+            borderColor: '#121a2a'
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          scales: { r: { grid: { color: '#1f2d47' }, ticks: { display: false } } },
+          plugins: { legend: { position: 'bottom' } }
+        }
+      });
+    }
+
+    function destroyChart(id) {
+      if (charts[id]) {
+        charts[id].destroy();
+      }
+    }
+
+    // =========================================================
+    // 5. PLAYER DATABASE / ROSTER CRUD
+    // =========================================================
+    function renderRosterTable() {
+      const search = document.getElementById('rosterSearch').value.toLowerCase();
+      const posFilter = document.getElementById('rosterPosFilter').value;
+      const statusFilter = document.getElementById('rosterStatusFilter').value;
+
+      const filtered = players.filter(p => {
+        const matchesSearch = p.name.toLowerCase().includes(search) ||
+                              p.roblox.toLowerCase().includes(search) ||
+                              p.playstyle.toLowerCase().includes(search);
+        const matchesPos = posFilter === 'ALL' || p.positions.includes(posFilter);
+        const matchesStatus = statusFilter === 'ALL' || p.status === statusFilter;
+        return matchesSearch && matchesPos && matchesStatus;
+      });
+
+      const tbody = document.getElementById('rosterTableBody');
+      if (filtered.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="12" style="text-align:center; padding:28px; color:var(--text-muted);">No RicochetFC players match your current filter criteria.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = filtered.map(p => `
+        <tr>
+          <td>
+            <div class="player-cell" onclick="openPlayerProfile('${p.id}')">
+              <img src="${p.avatar}" alt="${p.name}" class="player-avatar" />
+              <div>
+                <div class="player-name">${p.name}</div>
+                <div class="roblox-handle">${p.roblox}</div>
+              </div>
+            </div>
+          </td>
+          <td>${p.positions.map(pos => `<span class="pos-tag">${pos}</span>`).join('')}</td>
+          <td>
+            <div style="font-weight:600; font-size:0.8rem;">${p.role}</div>
+            <span class="style-tag">${p.playstyle}</span>
+          </td>
+          <td>${p.nationality}</td>
+          <td>${p.matches}</td>
+          <td style="color:var(--accent-cyan); font-weight:700;">${p.goals}</td>
+          <td style="color:var(--accent-green); font-weight:700;">${p.assists}</td>
+          <td>${p.wins}-${p.losses}</td>
+          <td>${p.mvps}</td>
+          <td><span class="rating-pill">${Number(p.rating).toFixed(1)}</span></td>
+          <td>
+            <span class="status-badge ${p.status === 'Active' ? 'status-active' : 'status-inactive'}"
+                  onclick="togglePlayerStatus('${p.id}')" title="Click to toggle status">
+              ${p.status}
+            </span>
+          </td>
+          <td>
+            <div style="display:flex; gap:6px;">
+              <button class="btn btn-outline btn-sm" onclick="openPlayerProfile('${p.id}')">Profile</button>
+              <button class="btn btn-cyan btn-sm" onclick="openPlayerFormModal('${p.id}')">Edit</button>
+              <button class="btn btn-danger btn-sm" onclick="deletePlayer('${p.id}')">Del</button>
+            </div>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    function togglePlayerStatus(id) {
+      const player = players.find(p => p.id === id);
+      if (!player) return;
+      player.status = player.status === 'Active' ? 'Inactive' : 'Active';
+      saveState();
+      refreshAll();
+    }
+
+    function deletePlayer(id) {
+      const player = players.find(p => p.id === id);
+      if (!player) return;
+      if (!confirm(`Remove ${player.name} (${player.roblox}) from RicochetFC?`)) return;
+      players = players.filter(p => p.id !== id);
+      saveState();
+      refreshAll();
+    }
+
+    function openPlayerFormModal(playerId = null) {
+      const form = document.getElementById('playerForm');
+      form.reset();
+      document.querySelectorAll('#posCheckboxes input[type=checkbox]').forEach(cb => cb.checked = false);
+
+      if (playerId) {
+        const p = players.find(item => item.id === playerId);
+        if (!p) return;
+        document.getElementById('playerFormTitle').textContent = `Edit Player: ${p.name}`;
+        document.getElementById('editPlayerId').value = p.id;
+        document.getElementById('pName').value = p.name;
+        document.getElementById('pRoblox').value = p.roblox;
+        document.getElementById('pNat').value = p.nationality;
+        document.getElementById('pRole').value = p.role;
+        document.getElementById('pStyle').value = p.playstyle;
+        document.getElementById('pStatus').value = p.status;
+        document.getElementById('pAvatar').value = p.avatar;
+        document.getElementById('pMatches').value = p.matches;
+        document.getElementById('pGoals').value = p.goals;
+        document.getElementById('pAssists').value = p.assists;
+        document.getElementById('pWins').value = p.wins;
+        document.getElementById('pLosses').value = p.losses;
+        document.getElementById('pMvps').value = p.mvps;
+        document.getElementById('pRating').value = p.rating;
+
+        document.querySelectorAll('#posCheckboxes input[type=checkbox]').forEach(cb => {
+          if (p.positions.includes(cb.value)) cb.checked = true;
+        });
+      } else {
+        document.getElementById('playerFormTitle').textContent = 'Register New RicochetFC Player';
+        document.getElementById('editPlayerId').value = '';
+        document.querySelector('#posCheckboxes input[value="ST"]').checked = true;
+      }
+
+      document.getElementById('playerFormModal').classList.add('open');
+    }
+
+    function savePlayerForm(e) {
+      e.preventDefault();
+      const id = document.getElementById('editPlayerId').value;
+      const selectedPositions = Array.from(document.querySelectorAll('#posCheckboxes input:checked')).map(cb => cb.value);
+
+      if (selectedPositions.length === 0) {
+        alert('Please assign at least one football position.');
+        return;
+      }
+
+      const name = document.getElementById('pName').value.trim();
+      const avatarInput = document.getElementById('pAvatar').value.trim();
+
+      const playerData = {
+        id: id || 'p_' + Date.now(),
+        name: name,
+        roblox: document.getElementById('pRoblox').value.trim(),
+        nationality: document.getElementById('pNat').value.trim() || 'INT',
+        role: document.getElementById('pRole').value,
+        playstyle: document.getElementById('pStyle').value.trim(),
+        status: document.getElementById('pStatus').value,
+        positions: selectedPositions,
+        avatar: avatarInput || getAvatarUrl(name),
+        matches: Number(document.getElementById('pMatches').value) || 0,
+        goals: Number(document.getElementById('pGoals').value) || 0,
+        assists: Number(document.getElementById('pAssists').value) || 0,
+        wins: Number(document.getElementById('pWins').value) || 0,
+        losses: Number(document.getElementById('pLosses').value) || 0,
+        mvps: Number(document.getElementById('pMvps').value) || 0,
+        rating: Number(document.getElementById('pRating').value) || 7.5
+      };
+
+      if (id) {
+        const idx = players.findIndex(p => p.id === id);
+        if (idx !== -1) players[idx] = playerData;
+      } else {
+        players.push(playerData);
+      }
+
+      saveState();
+      closeModal('playerFormModal');
+      refreshAll();
+    }
+
+    // =========================================================
+    // 6. PLAYER PROFILE MODAL SYSTEM
+    // =========================================================
+    function openPlayerProfile(playerId) {
+      const p = players.find(item => item.id === playerId);
+      if (!p) return;
+
+      const winRate = p.matches > 0 ? ((p.wins / p.matches) * 100).toFixed(1) : '0.0';
+      const goalContrib = p.goals + p.assists;
+
+      document.getElementById('profileModalContent').innerHTML = `
+        <button class="modal-close" onclick="closeModal('profileModal')">&times;</button>
+        <div class="profile-hero">
+          <img src="${p.avatar}" alt="${p.name}" class="profile-avatar-lg" />
+          <div>
+            <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+              <h2 style="font-family:var(--font-display); font-size:1.85rem; font-weight:800;">${p.name}</h2>
+              <span class="status-badge ${p.status === 'Active' ? 'status-active' : 'status-inactive'}">${p.status}</span>
+            </div>
+            <div style="color:var(--accent-cyan); font-weight:600; font-size:0.9rem; margin: 2px 0 8px;">${p.roblox} • ${p.nationality} • ${p.role}</div>
+            <div>
+              ${p.positions.map(pos => `<span class="pos-tag">${pos}</span>`).join('')}
+              <span class="style-tag">${p.playstyle}</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="profile-stats-grid">
+          <div class="p-stat-box">
+            <div class="p-stat-val" style="color:var(--accent-amber);">${Number(p.rating).toFixed(1)}</div>
+            <div class="p-stat-lbl">Rating</div>
+          </div>
+          <div class="p-stat-box">
+            <div class="p-stat-val">${p.matches}</div>
+            <div class="p-stat-lbl">Matches</div>
+          </div>
+          <div class="p-stat-box">
+            <div class="p-stat-val" style="color:var(--accent-cyan);">${p.goals}</div>
+            <div class="p-stat-lbl">Goals</div>
+          </div>
+          <div class="p-stat-box">
+            <div class="p-stat-val" style="color:var(--accent-green);">${p.assists}</div>
+            <div class="p-stat-lbl">Assists</div>
+          </div>
+          <div class="p-stat-box">
+            <div class="p-stat-val">${p.wins}</div>
+            <div class="p-stat-lbl">Wins</div>
+          </div>
+          <div class="p-stat-box">
+            <div class="p-stat-val">${p.losses}</div>
+            <div class="p-stat-lbl">Losses</div>
+          </div>
+          <div class="p-stat-box">
+            <div class="p-stat-val">${winRate}%</div>
+            <div class="p-stat-lbl">Win Rate</div>
+          </div>
+          <div class="p-stat-box">
+            <div class="p-stat-val" style="color:var(--accent-amber);">${p.mvps}</div>
+            <div class="p-stat-lbl">MVP Awards</div>
+          </div>
+        </div>
+
+        <div style="background:var(--bg-secondary); padding:14px; border-radius:8px; border:1px solid var(--border-color); display:flex; justify-content:space-between; align-items:center;">
+          <span style="font-size:0.85rem; color:var(--text-secondary);">Total Goal Contributions (G+A): <strong style="color:#fff;">${goalContrib}</strong></span>
+          <button class="btn btn-cyan btn-sm" onclick="closeModal('profileModal'); openPlayerFormModal('${p.id}')">Edit Player Stats</button>
+        </div>
+      `;
+
+      document.getElementById('profileModal').classList.add('open');
+    }
+
+    // =========================================================
+    // 7. PLAYER POSITION SYSTEM & VISUAL FORMATION PITCH
+    // =========================================================
+    function renderFormationView() {
+      const rows = {
+        fwd: ['LW', 'ST', 'RW'],
+        mid: ['CAM', 'CM', 'CDM'],
+        def: ['LB', 'CB1', 'CB2', 'RB'],
+        gk: ['GK']
+      };
+
+      Object.entries(rows).forEach(([rowKey, slots]) => {
+        const container = document.getElementById(`pitch-row-${rowKey}`);
+        container.innerHTML = slots.map(slotKey => {
+          const playerId = lineup[slotKey];
+          const player = players.find(p => p.id === playerId) || players[0];
+          const displaySlot = slotKey.replace(/[0-9]/g, '');
+          const isSelected = selectedPitchSlot === slotKey ? 'selected' : '';
+
+          if (!player) {
+            return `<div class="pitch-slot ${isSelected}" onclick="selectPitchSlot('${slotKey}')"><div class="slot-pos">${displaySlot}</div><div class="slot-name">Unassigned</div></div>`;
+          }
+
+          return `
+            <div class="pitch-slot ${isSelected}" onclick="selectPitchSlot('${slotKey}')">
+              <div class="slot-pos">${displaySlot}</div>
+              <img src="${player.avatar}" class="slot-avatar" alt="${player.name}" />
+              <div class="slot-name">${player.name}</div>
+              <div class="slot-style">${player.playstyle.split('/')[0]}</div>
+            </div>
+          `;
+        }).join('');
+      });
+
+      // Render Position Depth Breakdown
+      const positionCategories = [
+        { code: 'ST', title: 'Striker (ST)' },
+        { code: 'LW / RW', title: 'Wingers (LW / RW)', match: ['LW', 'RW'] },
+        { code: 'CAM', title: 'Attacking Midfielder (CAM)' },
+        { code: 'CM', title: 'Central Midfielder (CM)' },
+        { code: 'CDM', title: 'Defensive Midfielder (CDM)' },
+        { code: 'CB / LB / RB', title: 'Defenders (CB / LB / RB)', match: ['CB', 'LB', 'RB'] },
+        { code: 'GK', title: 'Goalkeeper (GK)' }
+      ];
+
+      document.getElementById('positionDepthContainer').innerHTML = positionCategories.map(cat => {
+        const codes = cat.match || [cat.code];
+        const matchingPlayers = players.filter(p => p.positions.some(pos => codes.includes(pos)));
+
+        return `
+          <div class="pos-group-card">
+            <div class="pos-group-title">
+              <span>${cat.title}</span>
+              <span style="color:var(--text-muted); font-size:0.8rem;">${matchingPlayers.length} Players</span>
+            </div>
+            <div>
+              ${matchingPlayers.length > 0
+                ? matchingPlayers.map(mp => `
+                    <span class="mini-player-chip" onclick="openPlayerProfile('${mp.id}')">
+                      <strong>${mp.name}</strong> <span style="color:var(--text-muted);">(${mp.positions.join('/')})</span>
+                    </span>
+                  `).join('')
+                : '<span style="font-size:0.78rem; color:var(--text-muted);">No players assigned</span>'}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function selectPitchSlot(slotKey) {
+      selectedPitchSlot = slotKey;
+      const bar = document.getElementById('slotAssignBar');
+      bar.style.display = 'flex';
+      document.getElementById('selectedSlotLabel').textContent = `Assign ${slotKey.replace(/[0-9]/g, '')} Slot:`;
+
+      const select = document.getElementById('slotPlayerSelect');
+      select.innerHTML = players.map(p => `
+        <option value="${p.id}" ${lineup[slotKey] === p.id ? 'selected' : ''}>
+          ${p.name} (${p.positions.join('/')}) - ${p.status}
+        </option>
+      `).join('');
+
+      renderFormationView();
+    }
+
+    function confirmSlotAssignment() {
+      if (!selectedPitchSlot) return;
+      const chosenPlayerId = document.getElementById('slotPlayerSelect').value;
+      lineup[selectedPitchSlot] = chosenPlayerId;
+      saveState();
+      selectedPitchSlot = null;
+      document.getElementById('slotAssignBar').style.display = 'none';
+      renderFormationView();
+    }
+
+    // =========================================================
+    // 8. MATCH LOGGING
+    // =========================================================
+    function renderMatchRowHTML(m, allowDelete = true) {
+      const isWin = m.goalsFor > m.goalsAgainst;
+      const resultText = isWin ? 'WIN' : (m.goalsFor < m.goalsAgainst ? 'LOSS' : 'DRAW');
+      const badgeClass = isWin ? 'match-win' : 'match-loss';
+
+      return `
+        <div class="match-item">
+          <div style="display:flex; align-items:center; gap:14px;">
+            <span class="match-badge ${badgeClass}">${resultText}</span>
+            <div>
+              <div style="font-weight:700; color:#fff;">RicochetFC <span style="color:var(--accent-cyan); font-family:var(--font-display); font-size:1.15rem; margin:0 6px;">${m.goalsFor} - ${m.goalsAgainst}</span> ${m.opponent}</div>
+              <div style="font-size:0.76rem; color:var(--text-muted);">${m.date} • Match MVP: <strong style="color:var(--text-secondary);">${m.mvp || 'N/A'}</strong></div>
+            </div>
+          </div>
+          ${allowDelete ? `<button class="btn btn-danger btn-sm" onclick="deleteMatch('${m.id}')">Remove</button>` : ''}
+        </div>
+      `;
+    }
+
+    function renderMatchesView() {
+      const sorted = [...matches].reverse();
+      document.getElementById('fullMatchList').innerHTML = sorted.map(m => renderMatchRowHTML(m, true)).join('');
+    }
+
+    function openMatchModal() {
+      document.getElementById('mDate').value = new Date().toISOString().split('T')[0];
+      document.getElementById('mMvp').innerHTML = players.map(p => `<option value="${p.name}">${p.name}</option>`).join('');
+      document.getElementById('matchModal').classList.add('open');
+    }
+
+    function saveMatchForm(e) {
+      e.preventDefault();
+      const newMatch = {
+        id: 'm_' + Date.now(),
+        opponent: document.getElementById('mOpponent').value.trim(),
+        goalsFor: Number(document.getElementById('mGoalsFor').value) || 0,
+        goalsAgainst: Number(document.getElementById('mGoalsAgainst').value) || 0,
+        date: document.getElementById('mDate').value,
+        mvp: document.getElementById('mMvp').value
+      };
+      matches.push(newMatch);
+      saveState();
+      closeModal('matchModal');
+      refreshAll();
+    }
+
+    function deleteMatch(id) {
+      if (!confirm('Delete this match log?')) return;
+      matches = matches.filter(m => m.id !== id);
+      saveState();
+      refreshAll();
+    }
+
+    // =========================================================
+    // 9. MODAL UTILITIES & INITIALIZATION
+    // =========================================================
+    function closeModal(id) {
+      document.getElementById(id).classList.remove('open');
+    }
+
+    function closeModalOnBackdrop(e, id) {
+      if (e.target.id === id) closeModal(id);
+    }
+
+    function refreshAll() {
+      renderOverview();
+      renderRosterTable();
+      renderFormationView();
+      renderMatchesView();
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      loadState();
+      refreshAll();
+    });
+  </script>
+</body>
+</html>
